@@ -20,7 +20,7 @@ export default function StaffPortalLayout({
   return (
     <Suspense
       fallback={
-        <div className="min-h-dvh bg-[#f8faf9] p-4 sm:p-8">
+        <div className="min-h-dvh bg-[#F8FAFC] p-4 sm:p-8">
           <div className="mx-auto max-w-7xl">
             <PageSkeleton />
           </div>

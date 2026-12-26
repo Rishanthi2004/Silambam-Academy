@@ -6,9 +6,9 @@ interface StatusBadgeProps {
 }
 
 const VARIANT_CLASSES: Record<NonNullable<StatusBadgeProps['variant']>, string> = {
-  green: 'bg-[#dcfce7] text-[#14532d] border-[#bbf7d0]',
+  green: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   red: 'bg-red-50 text-red-700 border-red-200',
-  gray: 'bg-[#f1f5f3] text-[#52665b] border-[#e2e8e4]',
+  gray: 'bg-[#F1F5F9] text-[#64748B] border-[#E2E8F0]',
   amber: 'bg-amber-50 text-amber-800 border-amber-200',
 };
 

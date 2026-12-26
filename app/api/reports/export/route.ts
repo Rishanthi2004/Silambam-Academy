@@ -237,7 +237,7 @@ function styleHeaderRow(sheet: ExcelJS.Worksheet) {
   headerRow.fill = {
     type: 'pattern',
     pattern: 'solid',
-    fgColor: { argb: 'FF14532D' },
+    fgColor: { argb: 'FF0A244D' },
   };
   headerRow.alignment = { vertical: 'middle' };
   headerRow.height = 24;

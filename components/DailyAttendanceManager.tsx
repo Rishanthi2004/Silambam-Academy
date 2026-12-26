@@ -245,10 +245,10 @@ export function DailyAttendanceManager({
       {/* Compact Header */}
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <h1 className="text-lg sm:text-2xl font-bold text-[#0f1f17] tracking-tight truncate">
+          <h1 className="text-lg sm:text-2xl font-bold text-[#0F172A] tracking-tight truncate">
             Daily Attendance
           </h1>
-          <p className="hidden sm:block mt-0.5 text-sm text-[#52665b]">
+          <p className="hidden sm:block mt-0.5 text-sm text-[#64748B]">
             Tap Present or Absent for each student, then tap Save Attendance.
           </p>
         </div>
@@ -257,7 +257,7 @@ export function DailyAttendanceManager({
           type="button"
           onClick={handleMarkAllClick}
           disabled={activeStudents.length === 0 || loadingDate}
-          className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#14532d]/25 bg-[#f0fdf4] px-3 py-2 text-xs sm:text-sm font-semibold text-[#14532d] hover:bg-[#dcfce7] disabled:opacity-50"
+          className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#0A244D]/25 bg-[#F0F7FF] px-3 py-2 text-xs sm:text-sm font-semibold text-[#0A244D] hover:bg-[#E0F2FE] disabled:opacity-50"
         >
           <CheckCheck className="h-4 w-4" />
           <span>Mark All Present</span>
@@ -265,7 +265,7 @@ export function DailyAttendanceManager({
       </div>
 
       {/* Compact Date, Search & Summary */}
-      <div className="rounded-2xl border border-[#e2e8e4] bg-white p-3 sm:p-4 space-y-2.5">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-3 sm:p-4 space-y-2.5">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           {/* Date Stepper */}
           <div className="flex items-center gap-1.5">
@@ -273,20 +273,20 @@ export function DailyAttendanceManager({
               type="button"
               onClick={() => handleDateChange(shiftDate(selectedDate, -1))}
               aria-label="Previous day"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e2e8e4] bg-[#f8faf9] text-[#0f1f17] hover:bg-[#f1f5f3]"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#F1F5F9]"
             >
               <ChevronLeft className="h-4.5 w-4.5" />
             </button>
 
             <div className="relative flex-1 sm:w-44">
-              <Calendar className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#14532d]" />
+              <Calendar className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0A244D]" />
               <input
                 type="date"
                 max={today}
                 value={selectedDate}
                 onChange={(e) => handleDateChange(e.target.value)}
                 aria-label="Attendance date"
-                className="w-full min-h-[40px] rounded-xl border border-[#e2e8e4] bg-white pl-9 pr-2.5 text-xs sm:text-sm font-semibold text-[#0f1f17] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+                className="w-full min-h-[40px] rounded-xl border border-[#E2E8F0] bg-white pl-9 pr-2.5 text-xs sm:text-sm font-semibold text-[#0F172A] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
               />
             </div>
 
@@ -295,7 +295,7 @@ export function DailyAttendanceManager({
               onClick={() => handleDateChange(shiftDate(selectedDate, 1))}
               disabled={selectedDate >= today}
               aria-label="Next day"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e2e8e4] bg-[#f8faf9] text-[#0f1f17] hover:bg-[#f1f5f3] disabled:opacity-40"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#F1F5F9] disabled:opacity-40"
             >
               <ChevronRight className="h-4.5 w-4.5" />
             </button>
@@ -303,13 +303,13 @@ export function DailyAttendanceManager({
 
           {/* Search */}
           <div className="relative flex-1 sm:max-w-xs">
-            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#52665b]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#64748B]" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search name or ID..."
-              className="w-full min-h-[40px] rounded-xl border border-[#e2e8e4] bg-[#f8faf9] pl-9 pr-3 text-sm text-[#0f1f17] placeholder:text-[#8aa093] focus:border-[#14532d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+              className="w-full min-h-[40px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] pl-9 pr-3 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0A244D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
             />
           </div>
         </div>
@@ -319,7 +319,7 @@ export function DailyAttendanceManager({
           <SummaryPill label="Active" value={summary.total} tone="neutral" />
           <SummaryPill label="Present" value={summary.present} tone="green" />
           <SummaryPill label="Absent" value={summary.absent} tone="red" />
-          <SummaryPill label="Rate" value={`${summary.percentage}%`} tone="green" />
+          <SummaryPill label="Rate" value={`${summary.percentage}%`} tone="navy" />
         </div>
       </div>
 
@@ -336,38 +336,38 @@ export function DailyAttendanceManager({
       {successMsg ? (
         <div
           role="status"
-          className="flex items-start gap-2 rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] px-3 py-2.5 text-xs sm:text-sm font-medium text-[#14532d]"
+          className="flex items-start gap-2 rounded-xl border border-[#BAE6FD] bg-[#F0F7FF] px-3 py-2.5 text-xs sm:text-sm font-medium text-[#0A244D]"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#14532d]" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#0A244D]" />
           <span>{successMsg}</span>
         </div>
       ) : null}
 
       {/* Compact Student Attendance List */}
       {loadingDate ? (
-        <div className="rounded-2xl border border-[#e2e8e4] bg-white divide-y divide-[#f1f5f3] overflow-hidden">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white divide-y divide-[#F1F5F9] overflow-hidden">
           {[1, 2, 3, 4, 5].map((item) => (
-            <div key={item} className="h-14 px-3 py-2.5 animate-pulse bg-[#f8faf9]/60" />
+            <div key={item} className="h-14 px-3 py-2.5 animate-pulse bg-[#F8FAFC]/60" />
           ))}
         </div>
       ) : activeStudents.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e2e8e4] bg-white p-8 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f0fdf4] text-[#14532d]">
+        <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-white p-8 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0F7FF] text-[#0A244D]">
             <Users className="h-6 w-6" />
           </div>
-          <h2 className="text-base font-semibold text-[#0f1f17]">
+          <h2 className="text-base font-semibold text-[#0F172A]">
             No active students found
           </h2>
-          <p className="mt-1 text-sm text-[#52665b]">
+          <p className="mt-1 text-sm text-[#64748B]">
             Add active students in Student Management before marking attendance.
           </p>
         </div>
       ) : filteredStudents.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e2e8e4] bg-white p-6 text-center text-sm text-[#52665b]">
+        <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-white p-6 text-center text-sm text-[#64748B]">
           No active students match &ldquo;{searchQuery}&rdquo;.
         </div>
       ) : (
-        <div className="rounded-2xl border border-[#e2e8e4] bg-white divide-y divide-[#f1f5f3] overflow-hidden">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white divide-y divide-[#F1F5F9] overflow-hidden">
           {filteredStudents.map((student) => {
             const status = draftStatuses[student.id];
             const savedInfo = savedRecords[student.id];
@@ -378,18 +378,18 @@ export function DailyAttendanceManager({
                 key={student.id}
                 className={`flex items-center justify-between gap-2 px-3 py-2.5 sm:px-4 ${
                   status === 'Present'
-                    ? 'bg-[#f0fdf4]/45'
+                    ? 'bg-emerald-50/45'
                     : status === 'Absent'
                     ? 'bg-red-50/40'
                     : 'bg-white'
                 }`}
               >
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm sm:text-base font-semibold text-[#0f1f17] truncate">
+                  <p className="text-sm sm:text-base font-semibold text-[#0F172A] truncate">
                     {student.full_name}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#52665b] truncate">
-                    <span className="font-mono font-semibold text-[#14532d]">
+                  <p className="mt-0.5 text-[11px] text-[#64748B] truncate">
+                    <span className="font-mono font-semibold text-[#0A244D]">
                       {student.student_code}
                     </span>
                     {isUnsaved ? (
@@ -412,8 +412,8 @@ export function DailyAttendanceManager({
                     aria-pressed={status === 'Present'}
                     className={`inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border px-2.5 sm:px-3.5 text-xs sm:text-sm font-semibold ${
                       status === 'Present'
-                        ? 'border-[#14532d] bg-[#14532d] text-white shadow-xs'
-                        : 'border-[#e2e8e4] bg-[#f8faf9] text-[#374a40] hover:bg-[#f0fdf4] hover:border-[#bbf7d0]'
+                        ? 'border-emerald-700 bg-emerald-700 text-white shadow-xs'
+                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:bg-emerald-50 hover:border-emerald-200'
                     }`}
                   >
                     <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -427,7 +427,7 @@ export function DailyAttendanceManager({
                     className={`inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border px-2.5 sm:px-3.5 text-xs sm:text-sm font-semibold ${
                       status === 'Absent'
                         ? 'border-red-600 bg-red-600 text-white shadow-xs'
-                        : 'border-[#e2e8e4] bg-[#f8faf9] text-[#374a40] hover:bg-red-50 hover:border-red-200'
+                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:bg-red-50 hover:border-red-200'
                     }`}
                   >
                     <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -442,14 +442,14 @@ export function DailyAttendanceManager({
 
       {/* Sticky Save Bar (positioned above mobile bottom nav on < lg) */}
       {activeStudents.length > 0 ? (
-        <div className="fixed bottom-16 inset-x-0 z-20 border-t border-[#e2e8e4] bg-white/95 backdrop-blur px-3 py-2.5 lg:static lg:border lg:rounded-2xl lg:px-4 lg:py-3.5 lg:mt-4">
+        <div className="fixed bottom-16 inset-x-0 z-20 border-t border-[#E2E8F0] bg-white/95 backdrop-blur px-3 py-2.5 lg:static lg:border lg:rounded-2xl lg:px-4 lg:py-3.5 lg:mt-4">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs sm:text-sm font-semibold text-[#0f1f17] truncate">
+              <p className="text-xs sm:text-sm font-semibold text-[#0F172A] truncate">
                 {summary.marked} of {summary.total} marked
                 {hasUnsavedChanges ? ' • Unsaved changes' : ''}
               </p>
-              <p className="text-[11px] text-[#52665b] truncate">
+              <p className="text-[11px] text-[#64748B] truncate">
                 {formatDisplayDate(selectedDate)} ({summary.present}P / {summary.absent}A)
               </p>
             </div>
@@ -458,7 +458,7 @@ export function DailyAttendanceManager({
               type="button"
               onClick={handleSaveAttendance}
               disabled={saving || summary.marked === 0}
-              className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#14532d] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#166534] disabled:opacity-50"
+              className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0A244D] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#12366D] disabled:opacity-50"
             >
               <Save className="h-4.5 w-4.5" />
               <span>{saving ? 'Saving...' : 'Save Attendance'}</span>
@@ -487,14 +487,16 @@ function SummaryPill({
 }: {
   label: string;
   value: string | number;
-  tone: 'neutral' | 'green' | 'red';
+  tone: 'neutral' | 'green' | 'red' | 'navy';
 }) {
   const styles =
     tone === 'green'
-      ? 'bg-[#f0fdf4] border-[#dcfce7] text-[#14532d]'
+      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
       : tone === 'red'
       ? 'bg-red-50 border-red-200 text-red-700'
-      : 'bg-[#f8faf9] border-[#e2e8e4] text-[#0f1f17]';
+      : tone === 'navy'
+      ? 'bg-[#F0F7FF] border-[#BAE6FD] text-[#0A244D]'
+      : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#0F172A]';
 
   return (
     <div className={`rounded-xl border px-1.5 py-1.5 text-center ${styles}`}>

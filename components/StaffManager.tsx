@@ -297,10 +297,10 @@ export function StaffManager({
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#0f1f17] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
             Staff Management
           </h1>
-          <p className="mt-0.5 text-sm text-[#52665b]">
+          <p className="mt-0.5 text-sm text-[#64748B]">
             {staffOnly.filter((s) => s.is_active).length} active staff •{' '}
             {staffOnly.length} total staff accounts
           </p>
@@ -309,7 +309,7 @@ export function StaffManager({
         <button
           type="button"
           onClick={openAddModal}
-          className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#14532d] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#166534]"
+          className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#0A244D] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#12366D]"
         >
           <UserPlus className="h-4.5 w-4.5" />
           <span>Add Staff Account</span>
@@ -329,34 +329,34 @@ export function StaffManager({
       {toast ? (
         <div
           role="status"
-          className="rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm font-medium text-[#14532d]"
+          className="rounded-xl border border-[#BAE6FD] bg-[#F0F7FF] px-4 py-3 text-sm font-medium text-[#0A244D]"
         >
           {toast}
         </div>
       ) : null}
 
       {/* Search */}
-      <div className="rounded-2xl border border-[#e2e8e4] bg-white p-3.5 sm:p-4">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 sm:p-4">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-[#52665b]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-[#64748B]" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search staff by name, email, or phone..."
-            className="w-full min-h-[44px] rounded-xl border border-[#e2e8e4] bg-[#f8faf9] pl-10 pr-3.5 text-sm text-[#0f1f17] placeholder:text-[#8aa093] focus:border-[#14532d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+            className="w-full min-h-[44px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] pl-10 pr-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0A244D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
           />
         </div>
       </div>
 
       {/* Staff Cards & Table */}
       {filteredProfiles.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e2e8e4] bg-white p-8 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f0fdf4] text-[#14532d]">
+        <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-white p-8 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0F7FF] text-[#0A244D]">
             <Users className="h-6 w-6" />
           </div>
-          <p className="text-base font-semibold text-[#0f1f17]">No matching accounts</p>
-          <p className="mt-1 text-sm text-[#52665b]">
+          <p className="text-base font-semibold text-[#0F172A]">No matching accounts</p>
+          <p className="mt-1 text-sm text-[#64748B]">
             Add a Staff account so instructors can mark daily attendance.
           </p>
         </div>
@@ -368,7 +368,7 @@ export function StaffManager({
               return (
                 <article
                   key={member.id}
-                  className="rounded-2xl border border-[#e2e8e4] bg-white p-4 space-y-3"
+                  className="rounded-2xl border border-[#E2E8F0] bg-white p-4 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -382,23 +382,23 @@ export function StaffManager({
                           variant={member.is_active ? 'green' : 'red'}
                         />
                       </div>
-                      <h3 className="mt-1.5 text-base font-bold text-[#0f1f17] truncate">
+                      <h3 className="mt-1.5 text-base font-bold text-[#0F172A] truncate">
                         {member.full_name}
                       </h3>
                     </div>
-                    <span className="text-xs font-semibold text-[#14532d] bg-[#f0fdf4] border border-[#dcfce7] px-2.5 py-1 rounded-lg shrink-0">
+                    <span className="text-xs font-semibold text-[#0A244D] bg-[#F0F7FF] border border-[#E0F2FE] px-2.5 py-1 rounded-lg shrink-0">
                       {member.marked_count} marked
                     </span>
                   </div>
 
-                  <div className="space-y-1 text-xs text-[#52665b]">
+                  <div className="space-y-1 text-xs text-[#64748B]">
                     <p className="flex items-center gap-1.5 truncate">
-                      <Mail className="h-3.5 w-3.5 text-[#14532d] shrink-0" />
+                      <Mail className="h-3.5 w-3.5 text-[#0A244D] shrink-0" />
                       <span className="truncate">{member.email}</span>
                     </p>
                     {member.phone ? (
                       <p className="flex items-center gap-1.5">
-                        <Phone className="h-3.5 w-3.5 text-[#14532d] shrink-0" />
+                        <Phone className="h-3.5 w-3.5 text-[#0A244D] shrink-0" />
                         <span>{member.phone}</span>
                       </p>
                     ) : null}
@@ -408,7 +408,7 @@ export function StaffManager({
                     <button
                       type="button"
                       onClick={() => openActivityModal(member)}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-[#e2e8e4] bg-[#f8faf9] px-2 text-xs font-semibold text-[#0f1f17] hover:bg-[#f1f5f3]"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-2 text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"
                     >
                       <ClipboardList className="h-3.5 w-3.5" />
                       <span>Activity</span>
@@ -418,7 +418,7 @@ export function StaffManager({
                         <button
                           type="button"
                           onClick={() => openEditModal(member)}
-                          className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-[#e2e8e4] bg-[#f8faf9] px-2 text-xs font-semibold text-[#0f1f17] hover:bg-[#f1f5f3]"
+                          className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-2 text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                           <span>Edit</span>
@@ -429,7 +429,7 @@ export function StaffManager({
                           className={`inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl border px-2 text-xs font-semibold ${
                             member.is_active
                               ? 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
-                              : 'border-[#bbf7d0] bg-[#f0fdf4] text-[#14532d] hover:bg-[#dcfce7]'
+                              : 'border-[#BAE6FD] bg-[#F0F7FF] text-[#0A244D] hover:bg-[#E0F2FE]'
                           }`}
                         >
                           {member.is_active ? (
@@ -446,8 +446,8 @@ export function StaffManager({
                         </button>
                       </>
                     ) : (
-                      <div className="col-span-2 flex items-center justify-end text-xs text-[#52665b] gap-1">
-                        <Shield className="h-3.5 w-3.5 text-[#14532d]" />
+                      <div className="col-span-2 flex items-center justify-end text-xs text-[#64748B] gap-1">
+                        <Shield className="h-3.5 w-3.5 text-[#0A244D]" />
                         <span>Primary Admin</span>
                       </div>
                     )}
@@ -457,11 +457,11 @@ export function StaffManager({
             })}
           </div>
 
-          <div className="hidden md:block rounded-2xl border border-[#e2e8e4] bg-white overflow-hidden">
+          <div className="hidden md:block rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#e2e8e4] bg-[#f8faf9] text-xs font-semibold uppercase tracking-wide text-[#52665b]">
+                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#64748B]">
                     <th className="px-4 py-3.5">Name</th>
                     <th className="px-4 py-3.5">Email</th>
                     <th className="px-4 py-3.5">Phone</th>
@@ -471,18 +471,18 @@ export function StaffManager({
                     <th className="px-4 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1f5f3] text-sm">
+                <tbody className="divide-y divide-[#F1F5F9] text-sm">
                   {filteredProfiles.map((member) => {
                     const isStaff = member.role === 'staff';
                     return (
-                      <tr key={member.id} className="hover:bg-[#f8faf9]/70">
-                        <td className="px-4 py-3.5 font-semibold text-[#0f1f17]">
+                      <tr key={member.id} className="hover:bg-[#F8FAFC]/70">
+                        <td className="px-4 py-3.5 font-semibold text-[#0F172A]">
                           {member.full_name}
                         </td>
-                        <td className="px-4 py-3.5 text-[#374a40]">
+                        <td className="px-4 py-3.5 text-[#334155]">
                           {member.email}
                         </td>
-                        <td className="px-4 py-3.5 text-[#52665b]">
+                        <td className="px-4 py-3.5 text-[#64748B]">
                           {member.phone || '—'}
                         </td>
                         <td className="px-4 py-3.5">
@@ -497,7 +497,7 @@ export function StaffManager({
                             variant={member.is_active ? 'green' : 'red'}
                           />
                         </td>
-                        <td className="px-4 py-3.5 font-semibold text-[#14532d]">
+                        <td className="px-4 py-3.5 font-semibold text-[#0A244D]">
                           {member.marked_count} records
                         </td>
                         <td className="px-4 py-3.5 text-right whitespace-nowrap">
@@ -505,7 +505,7 @@ export function StaffManager({
                             <button
                               type="button"
                               onClick={() => openActivityModal(member)}
-                              className="rounded-lg border border-[#e2e8e4] px-2.5 py-1.5 text-xs font-medium text-[#0f1f17] hover:bg-[#f1f5f3]"
+                              className="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9]"
                             >
                               View Marked
                             </button>
@@ -514,7 +514,7 @@ export function StaffManager({
                                 <button
                                   type="button"
                                   onClick={() => openEditModal(member)}
-                                  className="rounded-lg border border-[#e2e8e4] px-2.5 py-1.5 text-xs font-medium text-[#0f1f17] hover:bg-[#f1f5f3]"
+                                  className="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9]"
                                 >
                                   Edit
                                 </button>
@@ -524,7 +524,7 @@ export function StaffManager({
                                   className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
                                     member.is_active
                                       ? 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
-                                      : 'border-[#bbf7d0] bg-[#f0fdf4] text-[#14532d] hover:bg-[#dcfce7]'
+                                      : 'border-[#BAE6FD] bg-[#F0F7FF] text-[#0A244D] hover:bg-[#E0F2FE]'
                                   }`}
                                 >
                                   {member.is_active ? 'Deactivate' : 'Activate'}
@@ -562,7 +562,7 @@ export function StaffManager({
           ) : null}
 
           <div>
-            <label className="block text-sm font-medium text-[#0f1f17] mb-1.5">
+            <label className="block text-sm font-medium text-[#0F172A] mb-1.5">
               Full Name <span className="text-red-600">*</span>
             </label>
             <input
@@ -571,7 +571,7 @@ export function StaffManager({
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g. Aravind Master"
-              className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] px-3.5 text-sm text-[#0f1f17] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+              className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] px-3.5 text-sm text-[#0F172A] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
             />
             {formErrors.full_name ? (
               <p className="mt-1 text-xs text-red-600">{formErrors.full_name}</p>
@@ -580,7 +580,7 @@ export function StaffManager({
 
           {!editingStaff ? (
             <div>
-              <label className="block text-sm font-medium text-[#0f1f17] mb-1.5">
+              <label className="block text-sm font-medium text-[#0F172A] mb-1.5">
                 Login Email <span className="text-red-600">*</span>
               </label>
               <input
@@ -589,7 +589,7 @@ export function StaffManager({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="staff@academy.com"
-                className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] px-3.5 text-sm text-[#0f1f17] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+                className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] px-3.5 text-sm text-[#0F172A] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
               />
               {formErrors.email ? (
                 <p className="mt-1 text-xs text-red-600">{formErrors.email}</p>
@@ -598,7 +598,7 @@ export function StaffManager({
           ) : null}
 
           <div>
-            <label className="block text-sm font-medium text-[#0f1f17] mb-1.5">
+            <label className="block text-sm font-medium text-[#0F172A] mb-1.5">
               Phone Number
             </label>
             <input
@@ -606,7 +606,7 @@ export function StaffManager({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Optional contact number"
-              className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] px-3.5 text-sm text-[#0f1f17] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+              className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] px-3.5 text-sm text-[#0F172A] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
             />
             {formErrors.phone ? (
               <p className="mt-1 text-xs text-red-600">{formErrors.phone}</p>
@@ -614,7 +614,7 @@ export function StaffManager({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#0f1f17] mb-1.5">
+            <label className="block text-sm font-medium text-[#0F172A] mb-1.5">
               {editingStaff ? 'New Password (optional)' : 'Initial Password'}{' '}
               {!editingStaff ? <span className="text-red-600">*</span> : null}
             </label>
@@ -629,7 +629,7 @@ export function StaffManager({
                   ? 'Leave blank to keep existing password'
                   : 'Minimum 8 characters'
               }
-              className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] px-3.5 text-sm text-[#0f1f17] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+              className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] px-3.5 text-sm text-[#0F172A] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
             />
             {formErrors.password ? (
               <p className="mt-1 text-xs text-red-600">{formErrors.password}</p>
@@ -641,14 +641,14 @@ export function StaffManager({
               type="button"
               onClick={() => setFormOpen(false)}
               disabled={saving}
-              className="min-h-[46px] rounded-xl border border-[#e2e8e4] bg-white px-4 py-2.5 text-sm font-medium text-[#0f1f17] hover:bg-[#f8faf9]"
+              className="min-h-[46px] rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="min-h-[46px] rounded-xl bg-[#14532d] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#166534] disabled:opacity-60"
+              className="min-h-[46px] rounded-xl bg-[#0A244D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#12366D] disabled:opacity-60"
             >
               {saving
                 ? 'Saving...'
@@ -677,29 +677,29 @@ export function StaffManager({
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="h-14 rounded-xl bg-[#f8faf9] border border-[#e2e8e4] animate-pulse"
+                className="h-14 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] animate-pulse"
               />
             ))}
           </div>
         ) : activityRows.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#e2e8e4] bg-[#f8faf9] p-6 text-center text-sm text-[#52665b]">
+          <div className="rounded-xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center text-sm text-[#64748B]">
             No attendance records have been marked by {activityStaff?.full_name} yet.
           </div>
         ) : (
-          <div className="divide-y divide-[#f1f5f3]">
+          <div className="divide-y divide-[#F1F5F9]">
             {activityRows.map((row) => (
               <div
                 key={row.id}
                 className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#0f1f17] truncate">
+                  <p className="text-sm font-semibold text-[#0F172A] truncate">
                     {row.student_name}{' '}
-                    <span className="font-mono text-xs font-normal text-[#52665b]">
+                    <span className="font-mono text-xs font-normal text-[#64748B]">
                       ({row.student_code})
                     </span>
                   </p>
-                  <p className="text-xs text-[#52665b]">
+                  <p className="text-xs text-[#64748B]">
                     {formatDisplayDate(row.attendance_date)} • Updated{' '}
                     {formatDateTime(row.updated_at)}
                   </p>

@@ -46,25 +46,25 @@ export function Modal({
       }}
     >
       <div
-        className={`w-full ${maxWidthClass} max-h-[92dvh] flex flex-col rounded-t-2xl sm:rounded-2xl bg-white shadow-xl border border-[#e2e8e4]`}
+        className={`w-full ${maxWidthClass} max-h-[92dvh] flex flex-col rounded-t-2xl sm:rounded-2xl bg-white shadow-xl border border-[#E2E8F0]`}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[#e2e8e4] px-4 py-3.5 sm:px-6 sm:py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="min-w-0">
             <h2
               id="modal-title"
-              className="text-base sm:text-lg font-semibold text-[#0f1f17] truncate"
+              className="text-base sm:text-lg font-semibold text-[#0F172A] truncate"
             >
               {title}
             </h2>
             {subtitle ? (
-              <p className="mt-0.5 text-xs sm:text-sm text-[#52665b]">{subtitle}</p>
+              <p className="mt-0.5 text-xs sm:text-sm text-[#64748B]">{subtitle}</p>
             ) : null}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#52665b] hover:bg-[#f1f5f3] hover:text-[#0f1f17]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
           >
             <X className="h-5 w-5" />
           </button>

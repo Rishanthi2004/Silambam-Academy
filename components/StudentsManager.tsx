@@ -237,10 +237,10 @@ export function StudentsManager({
       {/* Page Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#0f1f17] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
             Student Management
           </h1>
-          <p className="mt-0.5 text-sm text-[#52665b]">
+          <p className="mt-0.5 text-sm text-[#64748B]">
             {counts.active} active • {counts.inactive} inactive • {counts.all} total
           </p>
         </div>
@@ -248,7 +248,7 @@ export function StudentsManager({
         <button
           type="button"
           onClick={openAddModal}
-          className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#14532d] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#166534]"
+          className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#0A244D] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#12366D]"
         >
           <UserPlus className="h-4.5 w-4.5" />
           <span>Add Student</span>
@@ -258,27 +258,27 @@ export function StudentsManager({
       {toast ? (
         <div
           role="status"
-          className="rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm font-medium text-[#14532d]"
+          className="rounded-xl border border-[#BAE6FD] bg-[#F0F7FF] px-4 py-3 text-sm font-medium text-[#0A244D]"
         >
           {toast}
         </div>
       ) : null}
 
       {/* Search & Status Filters */}
-      <div className="rounded-2xl border border-[#e2e8e4] bg-white p-3.5 sm:p-4 space-y-3">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-[#52665b]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-[#64748B]" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by student name, ID, parent, or phone..."
-              className="w-full min-h-[44px] rounded-xl border border-[#e2e8e4] bg-[#f8faf9] pl-10 pr-3.5 text-sm text-[#0f1f17] placeholder:text-[#8aa093] focus:border-[#14532d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+              className="w-full min-h-[44px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] pl-10 pr-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0A244D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
             />
           </div>
 
-          <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-[#f1f5f3] p-1 sm:w-auto shrink-0">
+          <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-[#F1F5F9] p-1 sm:w-auto shrink-0">
             {(['All', 'Active', 'Inactive'] as const).map((tab) => {
               const active = statusFilter === tab;
               const count =
@@ -294,8 +294,8 @@ export function StudentsManager({
                   onClick={() => setStatusFilter(tab)}
                   className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
                     active
-                      ? 'bg-white text-[#14532d] shadow-xs'
-                      : 'text-[#52665b] hover:text-[#0f1f17]'
+                      ? 'bg-white text-[#0A244D] shadow-xs'
+                      : 'text-[#64748B] hover:text-[#0F172A]'
                   }`}
                 >
                   {tab} ({count})
@@ -308,14 +308,14 @@ export function StudentsManager({
 
       {/* Empty State */}
       {filteredStudents.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e2e8e4] bg-white p-8 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f0fdf4] text-[#14532d]">
+        <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-white p-8 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0F7FF] text-[#0A244D]">
             <Users className="h-6 w-6" />
           </div>
-          <h2 className="text-base font-semibold text-[#0f1f17]">
+          <h2 className="text-base font-semibold text-[#0F172A]">
             {students.length === 0 ? 'No students enrolled yet' : 'No matching students'}
           </h2>
-          <p className="mt-1 text-sm text-[#52665b]">
+          <p className="mt-1 text-sm text-[#64748B]">
             {students.length === 0
               ? 'Add your first Silambam student to begin taking attendance.'
               : 'Try changing your search text or status filter.'}
@@ -324,7 +324,7 @@ export function StudentsManager({
             <button
               type="button"
               onClick={openAddModal}
-              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#14532d] px-4 py-2 text-sm font-semibold text-white hover:bg-[#166534]"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0A244D] px-4 py-2 text-sm font-semibold text-white hover:bg-[#12366D]"
             >
               <UserPlus className="h-4 w-4" />
               <span>Add First Student</span>
@@ -338,12 +338,12 @@ export function StudentsManager({
             {filteredStudents.map((student) => (
               <article
                 key={student.id}
-                className="rounded-2xl border border-[#e2e8e4] bg-white p-4 space-y-3"
+                className="rounded-2xl border border-[#E2E8F0] bg-white p-4 space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono text-xs font-semibold text-[#14532d] bg-[#f0fdf4] border border-[#dcfce7] px-2 py-0.5 rounded-md">
+                      <span className="font-mono text-xs font-semibold text-[#0A244D] bg-[#F0F7FF] border border-[#E0F2FE] px-2 py-0.5 rounded-md">
                         {student.student_code}
                       </span>
                       <StatusBadge
@@ -351,18 +351,18 @@ export function StudentsManager({
                         variant={student.status === 'Active' ? 'green' : 'gray'}
                       />
                     </div>
-                    <h3 className="mt-1.5 text-base font-bold text-[#0f1f17] truncate">
+                    <h3 className="mt-1.5 text-base font-bold text-[#0F172A] truncate">
                       {student.full_name}
                     </h3>
-                    <p className="text-xs text-[#52665b] truncate">
+                    <p className="text-xs text-[#64748B] truncate">
                       Parent: {student.parent_name} • Age {student.age} ({student.gender})
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-[#52665b] border-t border-[#f1f5f3] pt-2.5">
+                <div className="flex items-center justify-between text-xs text-[#64748B] border-t border-[#F1F5F9] pt-2.5">
                   <span className="inline-flex items-center gap-1.5">
-                    <Phone className="h-3.5 w-3.5 text-[#14532d]" />
+                    <Phone className="h-3.5 w-3.5 text-[#0A244D]" />
                     {student.contact_number}
                   </span>
                   <span>Joined {formatDisplayDate(student.joining_date)}</span>
@@ -372,7 +372,7 @@ export function StudentsManager({
                   <button
                     type="button"
                     onClick={() => setViewingStudent(student)}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#e2e8e4] bg-[#f8faf9] px-2 text-xs font-semibold text-[#0f1f17] hover:bg-[#f1f5f3]"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-2 text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>View</span>
@@ -380,7 +380,7 @@ export function StudentsManager({
                   <button
                     type="button"
                     onClick={() => openEditModal(student)}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#e2e8e4] bg-[#f8faf9] px-2 text-xs font-semibold text-[#0f1f17] hover:bg-[#f1f5f3]"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-2 text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
                     <span>Edit</span>
@@ -391,7 +391,7 @@ export function StudentsManager({
                     className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-semibold ${
                       student.status === 'Active'
                         ? 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
-                        : 'border-[#bbf7d0] bg-[#f0fdf4] text-[#14532d] hover:bg-[#dcfce7]'
+                        : 'border-[#BAE6FD] bg-[#F0F7FF] text-[#0A244D] hover:bg-[#E0F2FE]'
                     }`}
                   >
                     {student.status === 'Active' ? (
@@ -412,11 +412,11 @@ export function StudentsManager({
           </div>
 
           {/* Desktop Table View */}
-          <div className="hidden md:block rounded-2xl border border-[#e2e8e4] bg-white overflow-hidden">
+          <div className="hidden md:block rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#e2e8e4] bg-[#f8faf9] text-xs font-semibold uppercase tracking-wide text-[#52665b]">
+                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#64748B]">
                     <th className="px-4 py-3.5">Student ID</th>
                     <th className="px-4 py-3.5">Student Name</th>
                     <th className="px-4 py-3.5">Parent / Guardian</th>
@@ -427,25 +427,25 @@ export function StudentsManager({
                     <th className="px-4 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1f5f3] text-sm">
+                <tbody className="divide-y divide-[#F1F5F9] text-sm">
                   {filteredStudents.map((student) => (
-                    <tr key={student.id} className="hover:bg-[#f8faf9]/70">
-                      <td className="px-4 py-3.5 font-mono text-xs font-semibold text-[#14532d] whitespace-nowrap">
+                    <tr key={student.id} className="hover:bg-[#F8FAFC]/70">
+                      <td className="px-4 py-3.5 font-mono text-xs font-semibold text-[#0A244D] whitespace-nowrap">
                         {student.student_code}
                       </td>
-                      <td className="px-4 py-3.5 font-semibold text-[#0f1f17]">
+                      <td className="px-4 py-3.5 font-semibold text-[#0F172A]">
                         {student.full_name}
                       </td>
-                      <td className="px-4 py-3.5 text-[#374a40]">
+                      <td className="px-4 py-3.5 text-[#334155]">
                         {student.parent_name}
                       </td>
-                      <td className="px-4 py-3.5 text-[#374a40] whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-[#334155] whitespace-nowrap">
                         {student.contact_number}
                       </td>
-                      <td className="px-4 py-3.5 text-[#374a40] whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-[#334155] whitespace-nowrap">
                         {student.age} yrs • {student.gender}
                       </td>
-                      <td className="px-4 py-3.5 text-[#52665b] whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-[#64748B] whitespace-nowrap">
                         {formatDisplayDate(student.joining_date)}
                       </td>
                       <td className="px-4 py-3.5">
@@ -459,14 +459,14 @@ export function StudentsManager({
                           <button
                             type="button"
                             onClick={() => setViewingStudent(student)}
-                            className="rounded-lg border border-[#e2e8e4] px-2.5 py-1.5 text-xs font-medium text-[#0f1f17] hover:bg-[#f1f5f3]"
+                            className="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9]"
                           >
                             Details
                           </button>
                           <button
                             type="button"
                             onClick={() => openEditModal(student)}
-                            className="rounded-lg border border-[#e2e8e4] px-2.5 py-1.5 text-xs font-medium text-[#0f1f17] hover:bg-[#f1f5f3]"
+                            className="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9]"
                           >
                             Edit
                           </button>
@@ -476,7 +476,7 @@ export function StudentsManager({
                             className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
                               student.status === 'Active'
                                 ? 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
-                                : 'border-[#bbf7d0] bg-[#f0fdf4] text-[#14532d] hover:bg-[#dcfce7]'
+                                : 'border-[#BAE6FD] bg-[#F0F7FF] text-[#0A244D] hover:bg-[#E0F2FE]'
                             }`}
                           >
                             {student.status === 'Active' ? 'Deactivate' : 'Activate'}
@@ -610,14 +610,14 @@ export function StudentsManager({
               type="button"
               onClick={() => setFormOpen(false)}
               disabled={saving}
-              className="min-h-[46px] rounded-xl border border-[#e2e8e4] bg-white px-4 py-2.5 text-sm font-medium text-[#0f1f17] hover:bg-[#f8faf9]"
+              className="min-h-[46px] rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="min-h-[46px] rounded-xl bg-[#14532d] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#166534] disabled:opacity-60"
+              className="min-h-[46px] rounded-xl bg-[#0A244D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#12366D] disabled:opacity-60"
             >
               {saving
                 ? 'Saving...'
@@ -642,8 +642,8 @@ export function StudentsManager({
       >
         {viewingStudent ? (
           <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-xl bg-[#f8faf9] border border-[#e2e8e4] p-3.5">
-              <span className="text-xs font-medium text-[#52665b]">
+            <div className="flex items-center justify-between rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+              <span className="text-xs font-medium text-[#64748B]">
                 Current Status
               </span>
               <StatusBadge
@@ -679,7 +679,7 @@ export function StudentsManager({
               <Link
                 href={`${basePath}/reports?tab=student&studentId=${viewingStudent.id}`}
                 onClick={() => setViewingStudent(null)}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#14532d]/25 bg-[#f0fdf4] px-4 py-2.5 text-sm font-semibold text-[#14532d] hover:bg-[#dcfce7]"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#0A244D]/25 bg-[#F0F7FF] px-4 py-2.5 text-sm font-semibold text-[#0A244D] hover:bg-[#E0F2FE]"
               >
                 <FileBarChart2 className="h-4 w-4" />
                 <span>Attendance History</span>
@@ -691,7 +691,7 @@ export function StudentsManager({
                   setViewingStudent(null);
                   openEditModal(target);
                 }}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#14532d] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#166534]"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0A244D] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#12366D]"
               >
                 <Edit3 className="h-4 w-4" />
                 <span>Edit Student</span>
@@ -741,7 +741,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-[#0f1f17] mb-1.5">
+      <label className="block text-sm font-medium text-[#0F172A] mb-1.5">
         {label}
         {required ? <span className="text-red-600 ml-0.5">*</span> : null}
       </label>
@@ -752,10 +752,10 @@ function Field({
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full min-h-[46px] rounded-xl border bg-white px-3.5 text-sm text-[#0f1f17] placeholder:text-[#8aa093] focus:outline-none focus:ring-2 ${
+  return `w-full min-h-[46px] rounded-xl border bg-white px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 ${
     hasError
       ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-      : 'border-[#e2e8e4] focus:border-[#14532d] focus:ring-[#14532d]/15'
+      : 'border-[#E2E8F0] focus:border-[#0A244D] focus:ring-[#0A244D]/15'
   }`;
 }
 
@@ -769,10 +769,10 @@ function DetailRow({
   icon?: React.ComponentType<{ className?: string }>;
 }) {
   return (
-    <div className="rounded-xl border border-[#f1f5f3] bg-[#f8faf9] px-3.5 py-2.5">
-      <dt className="text-xs font-medium text-[#52665b]">{label}</dt>
-      <dd className="mt-0.5 flex items-start gap-1.5 font-medium text-[#0f1f17] break-words">
-        {Icon ? <Icon className="h-4 w-4 text-[#14532d] shrink-0 mt-0.5" /> : null}
+    <div className="rounded-xl border border-[#F1F5F9] bg-[#F8FAFC] px-3.5 py-2.5">
+      <dt className="text-xs font-medium text-[#64748B]">{label}</dt>
+      <dd className="mt-0.5 flex items-start gap-1.5 font-medium text-[#0F172A] break-words">
+        {Icon ? <Icon className="h-4 w-4 text-[#0A244D] shrink-0 mt-0.5" /> : null}
         <span>{value}</span>
       </dd>
     </div>

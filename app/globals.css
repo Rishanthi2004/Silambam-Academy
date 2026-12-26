@@ -2,15 +2,15 @@
 
 :root {
   --background: #ffffff;
-  --surface: #f8faf9;
-  --surface-muted: #f1f5f3;
-  --foreground: #0f1f17;
-  --muted-foreground: #52665b;
-  --primary: #14532d;
-  --primary-hover: #166534;
-  --secondary: #dcfce7;
-  --secondary-text: #14532d;
-  --border: #e2e8e4;
+  --surface: #F8FAFC;
+  --surface-muted: #F1F5F9;
+  --foreground: #0F172A;
+  --muted-foreground: #64748B;
+  --primary: #0A244D;
+  --primary-hover: #12366D;
+  --secondary: #E0F2FE;
+  --secondary-text: #0A244D;
+  --border: #E2E8F0;
 }
 
 @theme inline {

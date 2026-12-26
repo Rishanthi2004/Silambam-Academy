@@ -104,16 +104,16 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
   }
 
   return (
-    <div className="min-h-dvh bg-[#f8faf9] text-[#0f1f17] flex flex-col lg:flex-row">
+    <div className="min-h-dvh bg-[#F8FAFC] text-[#0F172A] flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#e2e8e4] bg-white z-30">
-        <div className="flex items-center gap-3 px-5 py-5 border-b border-[#e2e8e4]">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#E2E8F0] bg-white z-30">
+        <div className="flex items-center gap-3 px-5 py-5 border-b border-[#E2E8F0]">
           <SilambamLogo className="h-10 w-10 shrink-0" />
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#0f1f17] truncate">
+            <p className="text-sm font-bold text-[#0F172A] truncate">
               {settings.academy_name || 'Silambam Academy'}
             </p>
-            <p className="text-xs font-medium text-[#14532d]">
+            <p className="text-xs font-medium text-[#0A244D]">
               {isAdmin ? 'Admin Portal' : 'Staff Portal'}
             </p>
           </div>
@@ -129,8 +129,8 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
                 href={item.href}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
                   active
-                    ? 'bg-[#14532d] text-white shadow-xs'
-                    : 'text-[#374a40] hover:bg-[#f1f5f3] hover:text-[#0f1f17]'
+                    ? 'bg-[#0A244D] text-white shadow-xs'
+                    : 'text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
                 }`}
               >
                 <Icon className="h-5 w-5 shrink-0" />
@@ -140,18 +140,18 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
           })}
         </nav>
 
-        <div className="border-t border-[#e2e8e4] p-4 space-y-3 bg-[#f8faf9]">
+        <div className="border-t border-[#E2E8F0] p-4 space-y-3 bg-[#F8FAFC]">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#0f1f17] truncate">
+            <p className="text-sm font-semibold text-[#0F172A] truncate">
               {profile.full_name}
             </p>
-            <p className="text-xs text-[#52665b] truncate">{profile.email}</p>
+            <p className="text-xs text-[#64748B] truncate">{profile.email}</p>
           </div>
           <button
             type="button"
             onClick={handleSignOut}
             disabled={signingOut}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#e2e8e4] bg-white px-3 py-2 text-sm font-medium text-[#0f1f17] hover:bg-[#f1f5f3] disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#F1F5F9] disabled:opacity-50"
           >
             <LogOut className="h-4 w-4" />
             <span>{signingOut ? 'Signing out...' : 'Sign Out'}</span>
@@ -160,14 +160,14 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
       </aside>
 
       {/* Mobile Top Header */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-[#e2e8e4] bg-white/95 backdrop-blur px-3 sm:px-5 lg:hidden">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-[#E2E8F0] bg-white/95 backdrop-blur px-3 sm:px-5 lg:hidden">
         <Link href={basePath} className="flex items-center gap-2.5 min-w-0">
           <SilambamLogo className="h-8 w-8 shrink-0" />
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#0f1f17] truncate">
+            <p className="text-sm font-bold text-[#0F172A] truncate">
               {settings.academy_name || 'Silambam Academy'}
             </p>
-            <p className="text-[11px] font-medium text-[#14532d] leading-tight">
+            <p className="text-[11px] font-medium text-[#0A244D] leading-tight">
               {isAdmin ? 'Admin' : 'Staff'} • {profile.full_name}
             </p>
           </div>
@@ -178,9 +178,9 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
           onClick={handleSignOut}
           disabled={signingOut}
           aria-label="Sign out"
-          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#e2e8e4] bg-[#f8faf9] px-2.5 py-1.5 text-xs font-semibold text-[#0f1f17] hover:bg-[#f1f5f3] shrink-0"
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] shrink-0"
         >
-          <LogOut className="h-4 w-4 text-[#14532d]" />
+          <LogOut className="h-4 w-4 text-[#0A244D]" />
           <span className="hidden xs:inline">Sign Out</span>
         </button>
       </header>
@@ -195,7 +195,7 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed bottom-0 inset-x-0 z-30 border-t border-[#e2e8e4] bg-white lg:hidden"
+        className="fixed bottom-0 inset-x-0 z-30 border-t border-[#E2E8F0] bg-white lg:hidden"
       >
         <div
           className={`grid ${
@@ -211,12 +211,12 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
                 href={item.href}
                 onClick={() => setMoreOpen(false)}
                 className={`flex flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium ${
-                  active ? 'text-[#14532d]' : 'text-[#52665b]'
+                  active ? 'text-[#0A244D]' : 'text-[#64748B]'
                 }`}
               >
                 <span
                   className={`flex h-7 w-11 items-center justify-center rounded-full ${
-                    active ? 'bg-[#dcfce7] text-[#14532d]' : ''
+                    active ? 'bg-[#E0F2FE] text-[#0A244D]' : ''
                   }`}
                 >
                   <Icon className="h-4.5 w-4.5" />
@@ -234,8 +234,8 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
                 moreOpen ||
                 isActive('/admin/staff') ||
                 isActive('/admin/settings')
-                  ? 'text-[#14532d]'
-                  : 'text-[#52665b]'
+                  ? 'text-[#0A244D]'
+                  : 'text-[#64748B]'
               }`}
             >
               <span
@@ -243,7 +243,7 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
                   moreOpen ||
                   isActive('/admin/staff') ||
                   isActive('/admin/settings')
-                    ? 'bg-[#dcfce7] text-[#14532d]'
+                    ? 'bg-[#E0F2FE] text-[#0A244D]'
                     : ''
                 }`}
               >
@@ -263,13 +263,13 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
             if (e.target === e.currentTarget) setMoreOpen(false);
           }}
         >
-          <div className="w-full rounded-t-2xl bg-white border-t border-[#e2e8e4] p-4 pb-6 space-y-2">
-            <div className="flex items-center justify-between pb-2 border-b border-[#e2e8e4]">
-              <p className="text-sm font-semibold text-[#0f1f17]">Admin Controls</p>
+          <div className="w-full rounded-t-2xl bg-white border-t border-[#E2E8F0] p-4 pb-6 space-y-2">
+            <div className="flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
+              <p className="text-sm font-semibold text-[#0F172A]">Admin Controls</p>
               <button
                 type="button"
                 onClick={() => setMoreOpen(false)}
-                className="p-1.5 rounded-lg text-[#52665b] hover:bg-[#f1f5f3]"
+                className="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -284,8 +284,8 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
                   onClick={() => setMoreOpen(false)}
                   className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${
                     active
-                      ? 'bg-[#14532d] text-white'
-                      : 'bg-[#f8faf9] text-[#0f1f17] hover:bg-[#f1f5f3]'
+                      ? 'bg-[#0A244D] text-white'
+                      : 'bg-[#F8FAFC] text-[#0F172A] hover:bg-[#F1F5F9]'
                   }`}
                 >
                   <Icon className="h-5 w-5" />
@@ -297,7 +297,7 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
               type="button"
               onClick={handleSignOut}
               disabled={signingOut}
-              className="flex w-full items-center gap-3 rounded-xl border border-[#e2e8e4] bg-white px-4 py-3 text-sm font-medium text-red-700 hover:bg-red-50"
+              className="flex w-full items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-medium text-red-700 hover:bg-red-50"
             >
               <LogOut className="h-5 w-5" />
               <span>{signingOut ? 'Signing out...' : 'Sign Out'}</span>

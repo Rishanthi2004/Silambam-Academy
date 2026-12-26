@@ -73,10 +73,10 @@ export function AdminSettingsForm({
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-[#0f1f17] tracking-tight">
+        <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
           System Settings
         </h1>
-        <p className="mt-0.5 text-sm text-[#52665b]">
+        <p className="mt-0.5 text-sm text-[#64748B]">
           Configure your Silambam Academy details shown across Admin and Staff portals.
         </p>
       </div>
@@ -94,19 +94,19 @@ export function AdminSettingsForm({
       {saved ? (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] p-3.5 text-sm font-medium text-[#14532d]"
+          className="flex items-start gap-2.5 rounded-xl border border-[#BAE6FD] bg-[#F0F7FF] p-3.5 text-sm font-medium text-[#0A244D]"
         >
-          <CheckCircle2 className="h-4.5 w-4.5 shrink-0 mt-0.5 text-[#14532d]" />
+          <CheckCircle2 className="h-4.5 w-4.5 shrink-0 mt-0.5 text-[#0A244D]" />
           <span>Academy settings saved successfully.</span>
         </div>
       ) : null}
 
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-[#e2e8e4] bg-white p-4 sm:p-6 space-y-4"
+        className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-6 space-y-4"
       >
         <div>
-          <label className="block text-sm font-medium text-[#0f1f17] mb-1.5">
+          <label className="block text-sm font-medium text-[#0F172A] mb-1.5">
             Academy Name <span className="text-red-600">*</span>
           </label>
           <input
@@ -114,24 +114,24 @@ export function AdminSettingsForm({
             required
             value={academyName}
             onChange={(e) => setAcademyName(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] px-3.5 text-sm text-[#0f1f17] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+            className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] px-3.5 text-sm text-[#0F172A] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[#0f1f17] mb-1.5">
+          <label className="block text-sm font-medium text-[#0F172A] mb-1.5">
             Training Ground / Branch Name
           </label>
           <input
             type="text"
             value={branchName}
             onChange={(e) => setBranchName(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] px-3.5 text-sm text-[#0f1f17] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+            className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] px-3.5 text-sm text-[#0F172A] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[#0f1f17] mb-1.5">
+          <label className="block text-sm font-medium text-[#0F172A] mb-1.5">
             Daily Class Timings
           </label>
           <input
@@ -139,13 +139,13 @@ export function AdminSettingsForm({
             value={sessionTiming}
             onChange={(e) => setSessionTiming(e.target.value)}
             placeholder="e.g. 6:00 AM - 7:30 AM & 5:30 PM - 7:00 PM"
-            className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] px-3.5 text-sm text-[#0f1f17] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+            className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] px-3.5 text-sm text-[#0F172A] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
           />
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-[#0f1f17] mb-1.5">
+            <label className="block text-sm font-medium text-[#0F172A] mb-1.5">
               Academy Contact Phone
             </label>
             <input
@@ -153,12 +153,12 @@ export function AdminSettingsForm({
               value={contactPhone}
               onChange={(e) => setContactPhone(e.target.value)}
               placeholder="Optional phone number"
-              className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] px-3.5 text-sm text-[#0f1f17] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+              className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] px-3.5 text-sm text-[#0F172A] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#0f1f17] mb-1.5">
+            <label className="block text-sm font-medium text-[#0F172A] mb-1.5">
               Academy Contact Email
             </label>
             <input
@@ -166,7 +166,7 @@ export function AdminSettingsForm({
               value={contactEmail}
               onChange={(e) => setContactEmail(e.target.value)}
               placeholder="Optional email address"
-              className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] px-3.5 text-sm text-[#0f1f17] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+              className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] px-3.5 text-sm text-[#0F172A] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
             />
           </div>
         </div>
@@ -175,7 +175,7 @@ export function AdminSettingsForm({
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#14532d] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#166534] disabled:opacity-60"
+            className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#0A244D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#12366D] disabled:opacity-60"
           >
             <Save className="h-4.5 w-4.5" />
             <span>{saving ? 'Saving...' : 'Save Settings'}</span>
@@ -183,15 +183,15 @@ export function AdminSettingsForm({
         </div>
       </form>
 
-      <div className="rounded-2xl border border-[#e2e8e4] bg-white p-4 sm:p-5 flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#dcfce7] text-[#14532d]">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 flex items-start gap-3">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0A244D]">
           <ShieldCheck className="h-5 w-5" />
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-[#0f1f17]">
+          <p className="text-sm font-semibold text-[#0F172A]">
             Signed in as Administrator ({adminProfile.full_name})
           </p>
-          <p className="mt-0.5 text-xs text-[#52665b] break-all">
+          <p className="mt-0.5 text-xs text-[#64748B] break-all">
             {adminProfile.email} • Row Level Security &amp; server-side role checks
             protect all Admin routes and Staff credential operations.
           </p>

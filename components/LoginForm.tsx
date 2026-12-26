@@ -96,15 +96,17 @@ export function LoginForm() {
   }
 
   return (
-    <div className="min-h-dvh bg-[#f8faf9] flex flex-col justify-center px-4 py-8 sm:px-6">
+    <div className="min-h-dvh bg-[#F8FAFC] flex flex-col justify-center px-4 py-8 sm:px-6">
       <div className="mx-auto w-full max-w-md">
-        <div className="rounded-2xl border border-[#e2e8e4] bg-white p-6 shadow-xs sm:p-8">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white shadow-xs overflow-hidden">
+          <div className="h-1.5 w-full bg-gradient-to-r from-[#0A244D] via-[#EA580C] to-[#F59E0B]" />
+          <div className="p-6 sm:p-8">
           <div className="flex flex-col items-center text-center mb-6">
-            <SilambamLogo className="h-12 w-12 mb-3" />
-            <h1 className="text-xl sm:text-2xl font-bold text-[#0f1f17] tracking-tight">
+            <SilambamLogo className="h-16 w-16 mb-3" />
+            <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
               Silambam Attendance
             </h1>
-            <p className="mt-1 text-sm text-[#52665b]">
+            <p className="mt-1 text-sm text-[#64748B]">
               {roleHint === 'admin'
                 ? 'Administrator Portal Sign In'
                 : roleHint === 'staff'
@@ -127,12 +129,12 @@ export function LoginForm() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-[#0f1f17] mb-1.5"
+                className="block text-sm font-medium text-[#0F172A] mb-1.5"
               >
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-[#52665b]" />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-[#64748B]" />
                 <input
                   id="email"
                   name="email"
@@ -142,7 +144,7 @@ export function LoginForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="instructor@academy.com"
-                  className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] bg-white pl-10 pr-3.5 text-sm text-[#0f1f17] placeholder:text-[#8aa093] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+                  className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] bg-white pl-10 pr-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
                 />
               </div>
             </div>
@@ -150,12 +152,12 @@ export function LoginForm() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-sm font-medium text-[#0f1f17] mb-1.5"
+                className="block text-sm font-medium text-[#0F172A] mb-1.5"
               >
                 Password
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-[#52665b]" />
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-[#64748B]" />
                 <input
                   id="password"
                   name="password"
@@ -165,13 +167,13 @@ export function LoginForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] bg-white pl-10 pr-11 text-sm text-[#0f1f17] placeholder:text-[#8aa093] focus:border-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d]/15"
+                  className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] bg-white pl-10 pr-11 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0A244D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/15"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#52665b] hover:bg-[#f1f5f3]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9]"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4.5 w-4.5" />
@@ -185,15 +187,16 @@ export function LoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[48px] rounded-xl bg-[#14532d] px-4 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#166534] focus:outline-none focus:ring-2 focus:ring-[#14532d]/30 disabled:opacity-60"
+              className="w-full min-h-[48px] rounded-xl bg-[#0A244D] px-4 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#12366D] focus:outline-none focus:ring-2 focus:ring-[#0A244D]/30 disabled:opacity-60"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
 
-          <div className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-[#f0fdf4] border border-[#dcfce7] px-3 py-2.5 text-xs text-[#14532d]">
+          <div className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-[#F0F7FF] border border-[#E0F2FE] px-3 py-2.5 text-xs text-[#0A244D]">
             <ShieldCheck className="h-4 w-4 shrink-0" />
             <span>Role-protected access for Academy Admin &amp; Staff</span>
+          </div>
           </div>
         </div>
       </div>

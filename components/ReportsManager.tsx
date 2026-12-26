@@ -453,10 +453,10 @@ export function ReportsManager({
       {/* Header & Exports */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#0f1f17] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
             Attendance Reports
           </h1>
-          <p className="mt-0.5 text-sm text-[#52665b]">
+          <p className="mt-0.5 text-sm text-[#64748B]">
             Daily logs, monthly summaries, and individual student attendance history.
           </p>
         </div>
@@ -465,16 +465,16 @@ export function ReportsManager({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#e2e8e4] bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0f1f17] hover:bg-[#f8faf9]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
           >
-            <Download className="h-4 w-4 text-[#14532d]" />
+            <Download className="h-4 w-4 text-[#0A244D]" />
             <span>CSV</span>
           </button>
           <button
             type="button"
             onClick={handleExportExcel}
             disabled={exportingExcel}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#14532d] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#166534] disabled:opacity-60"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0A244D] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#12366D] disabled:opacity-60"
           >
             <FileSpreadsheet className="h-4 w-4" />
             <span>{exportingExcel ? 'Exporting...' : 'Excel (.xlsx)'}</span>
@@ -483,7 +483,7 @@ export function ReportsManager({
       </div>
 
       {/* Report Tabs */}
-      <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-[#e2e8e4] bg-white p-1.5">
+      <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-[#E2E8F0] bg-white p-1.5">
         {[
           { id: 'daily', label: 'Daily Report', icon: Calendar },
           { id: 'monthly', label: 'Monthly Report', icon: BarChart3 },
@@ -498,8 +498,8 @@ export function ReportsManager({
               onClick={() => setActiveTab(tab.id as ReportTab)}
               className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs sm:text-sm font-semibold ${
                 active
-                  ? 'bg-[#14532d] text-white shadow-xs'
-                  : 'text-[#52665b] hover:bg-[#f8faf9] hover:text-[#0f1f17]'
+                  ? 'bg-[#0A244D] text-white shadow-xs'
+                  : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
               }`}
             >
               <Icon className="h-4 w-4 shrink-0 hidden sm:inline" />
@@ -522,10 +522,10 @@ export function ReportsManager({
       {/* DAILY REPORT */}
       {activeTab === 'daily' ? (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[#e2e8e4] bg-white p-3.5 sm:p-4 space-y-3">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 sm:p-4 space-y-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="sm:w-48">
-                <label className="block text-xs font-medium text-[#52665b] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Select Date
                 </label>
                 <input
@@ -538,28 +538,28 @@ export function ReportsManager({
                     setDailyDate(val);
                     fetchDailyReport(val);
                   }}
-                  className="w-full min-h-[44px] rounded-xl border border-[#e2e8e4] bg-[#f8faf9] px-3 text-sm font-medium text-[#0f1f17] focus:border-[#14532d] focus:bg-white focus:outline-none"
+                  className="w-full min-h-[44px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-sm font-medium text-[#0F172A] focus:border-[#0A244D] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="flex-1">
-                <label className="block text-xs font-medium text-[#52665b] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Search Student
                 </label>
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#52665b]" />
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#64748B]" />
                   <input
                     type="search"
                     value={dailySearch}
                     onChange={(e) => setDailySearch(e.target.value)}
                     placeholder="Name or Student ID..."
-                    className="w-full min-h-[44px] rounded-xl border border-[#e2e8e4] bg-[#f8faf9] pl-9 pr-3 text-sm text-[#0f1f17] focus:border-[#14532d] focus:bg-white focus:outline-none"
+                    className="w-full min-h-[44px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] pl-9 pr-3 text-sm text-[#0F172A] focus:border-[#0A244D] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="sm:w-44">
-                <label className="block text-xs font-medium text-[#52665b] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Status
                 </label>
                 <select
@@ -569,7 +569,7 @@ export function ReportsManager({
                       e.target.value as 'All' | AttendanceStatus
                     )
                   }
-                  className="w-full min-h-[44px] rounded-xl border border-[#e2e8e4] bg-[#f8faf9] px-3 text-sm font-medium text-[#0f1f17] focus:border-[#14532d] focus:bg-white focus:outline-none"
+                  className="w-full min-h-[44px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-sm font-medium text-[#0F172A] focus:border-[#0A244D] focus:bg-white focus:outline-none"
                 >
                   <option value="All">All Marked</option>
                   <option value="Present">Present Only</option>
@@ -587,7 +587,7 @@ export function ReportsManager({
           </div>
 
           {loadingDaily ? (
-            <div className="h-48 rounded-2xl border border-[#e2e8e4] bg-white animate-pulse" />
+            <div className="h-48 rounded-2xl border border-[#E2E8F0] bg-white animate-pulse" />
           ) : filteredDailyRows.length === 0 ? (
             <EmptyReport
               title="No attendance records for this date"
@@ -599,16 +599,16 @@ export function ReportsManager({
                 {filteredDailyRows.map((row) => (
                   <div
                     key={row.id}
-                    className="rounded-2xl border border-[#e2e8e4] bg-white p-3.5 flex items-center justify-between gap-3"
+                    className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <span className="font-mono text-xs font-semibold text-[#14532d]">
+                      <span className="font-mono text-xs font-semibold text-[#0A244D]">
                         {row.student_code}
                       </span>
-                      <p className="text-sm font-bold text-[#0f1f17] truncate">
+                      <p className="text-sm font-bold text-[#0F172A] truncate">
                         {row.student_name}
                       </p>
-                      <p className="text-xs text-[#52665b] truncate">
+                      <p className="text-xs text-[#64748B] truncate">
                         Marked by {row.marked_by_name} • {formatDateTime(row.updated_at)}
                       </p>
                     </div>
@@ -620,11 +620,11 @@ export function ReportsManager({
                 ))}
               </div>
 
-              <div className="hidden md:block rounded-2xl border border-[#e2e8e4] bg-white overflow-hidden">
+              <div className="hidden md:block rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#e2e8e4] bg-[#f8faf9] text-xs font-semibold uppercase tracking-wide text-[#52665b]">
+                      <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#64748B]">
                         <th className="px-4 py-3.5">Student ID</th>
                         <th className="px-4 py-3.5">Student Name</th>
                         <th className="px-4 py-3.5">Contact</th>
@@ -633,16 +633,16 @@ export function ReportsManager({
                         <th className="px-4 py-3.5">Updated At</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#f1f5f3] text-sm">
+                    <tbody className="divide-y divide-[#F1F5F9] text-sm">
                       {filteredDailyRows.map((row) => (
-                        <tr key={row.id} className="hover:bg-[#f8faf9]/70">
-                          <td className="px-4 py-3 font-mono text-xs font-semibold text-[#14532d]">
+                        <tr key={row.id} className="hover:bg-[#F8FAFC]/70">
+                          <td className="px-4 py-3 font-mono text-xs font-semibold text-[#0A244D]">
                             {row.student_code}
                           </td>
-                          <td className="px-4 py-3 font-semibold text-[#0f1f17]">
+                          <td className="px-4 py-3 font-semibold text-[#0F172A]">
                             {row.student_name}
                           </td>
-                          <td className="px-4 py-3 text-[#52665b]">
+                          <td className="px-4 py-3 text-[#64748B]">
                             {row.contact_number}
                           </td>
                           <td className="px-4 py-3">
@@ -651,10 +651,10 @@ export function ReportsManager({
                               variant={row.status === 'Present' ? 'green' : 'red'}
                             />
                           </td>
-                          <td className="px-4 py-3 text-[#374a40]">
+                          <td className="px-4 py-3 text-[#334155]">
                             {row.marked_by_name}
                           </td>
-                          <td className="px-4 py-3 text-[#52665b] whitespace-nowrap">
+                          <td className="px-4 py-3 text-[#64748B] whitespace-nowrap">
                             {formatDateTime(row.updated_at)}
                           </td>
                         </tr>
@@ -671,16 +671,16 @@ export function ReportsManager({
       {/* MONTHLY REPORT */}
       {activeTab === 'monthly' ? (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[#e2e8e4] bg-white p-3.5 sm:p-4 space-y-3">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 sm:p-4 space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-medium text-[#52665b] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Month
                 </label>
                 <select
                   value={selectedMonth}
                   onChange={(e) => setSelectedMonth(Number(e.target.value))}
-                  className="w-full min-h-[44px] rounded-xl border border-[#e2e8e4] bg-[#f8faf9] px-3 text-sm font-medium text-[#0f1f17] focus:border-[#14532d] focus:bg-white focus:outline-none"
+                  className="w-full min-h-[44px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-sm font-medium text-[#0F172A] focus:border-[#0A244D] focus:bg-white focus:outline-none"
                 >
                   {MONTHS.map((name, idx) => (
                     <option key={name} value={idx + 1}>
@@ -691,13 +691,13 @@ export function ReportsManager({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#52665b] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Year
                 </label>
                 <select
                   value={selectedYear}
                   onChange={(e) => setSelectedYear(Number(e.target.value))}
-                  className="w-full min-h-[44px] rounded-xl border border-[#e2e8e4] bg-[#f8faf9] px-3 text-sm font-medium text-[#0f1f17] focus:border-[#14532d] focus:bg-white focus:outline-none"
+                  className="w-full min-h-[44px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-sm font-medium text-[#0F172A] focus:border-[#0A244D] focus:bg-white focus:outline-none"
                 >
                   {yearOptions.map((y) => (
                     <option key={y} value={y}>
@@ -708,17 +708,17 @@ export function ReportsManager({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#52665b] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Search Student
                 </label>
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#52665b]" />
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#64748B]" />
                   <input
                     type="search"
                     value={monthlySearch}
                     onChange={(e) => setMonthlySearch(e.target.value)}
                     placeholder="Name or ID..."
-                    className="w-full min-h-[44px] rounded-xl border border-[#e2e8e4] bg-[#f8faf9] pl-9 pr-3 text-sm text-[#0f1f17] focus:border-[#14532d] focus:bg-white focus:outline-none"
+                    className="w-full min-h-[44px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] pl-9 pr-3 text-sm text-[#0F172A] focus:border-[#0A244D] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -733,7 +733,7 @@ export function ReportsManager({
           </div>
 
           {loadingMonthly ? (
-            <div className="h-48 rounded-2xl border border-[#e2e8e4] bg-white animate-pulse" />
+            <div className="h-48 rounded-2xl border border-[#E2E8F0] bg-white animate-pulse" />
           ) : monthlyRows.length === 0 ? (
             <EmptyReport
               title="No monthly data available"
@@ -745,14 +745,14 @@ export function ReportsManager({
                 {monthlyRows.map((row) => (
                   <div
                     key={row.student.id}
-                    className="rounded-2xl border border-[#e2e8e4] bg-white p-3.5 space-y-2"
+                    className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 space-y-2"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="font-mono text-xs font-semibold text-[#14532d]">
+                        <span className="font-mono text-xs font-semibold text-[#0A244D]">
                           {row.student.student_code}
                         </span>
-                        <p className="text-sm font-bold text-[#0f1f17] truncate">
+                        <p className="text-sm font-bold text-[#0F172A] truncate">
                           {row.student.full_name}
                         </p>
                       </div>
@@ -762,13 +762,13 @@ export function ReportsManager({
                       />
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-xs">
-                      <div className="rounded-lg bg-[#f0fdf4] px-2.5 py-1.5 text-[#14532d] font-semibold">
+                      <div className="rounded-lg bg-[#F0F7FF] px-2.5 py-1.5 text-[#0A244D] font-semibold">
                         Present: {row.present}
                       </div>
                       <div className="rounded-lg bg-red-50 px-2.5 py-1.5 text-red-700 font-semibold">
                         Absent: {row.absent}
                       </div>
-                      <div className="rounded-lg bg-[#f8faf9] px-2.5 py-1.5 text-[#374a40] font-semibold">
+                      <div className="rounded-lg bg-[#F8FAFC] px-2.5 py-1.5 text-[#334155] font-semibold">
                         Total: {row.total}
                       </div>
                     </div>
@@ -776,11 +776,11 @@ export function ReportsManager({
                 ))}
               </div>
 
-              <div className="hidden md:block rounded-2xl border border-[#e2e8e4] bg-white overflow-hidden">
+              <div className="hidden md:block rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#e2e8e4] bg-[#f8faf9] text-xs font-semibold uppercase tracking-wide text-[#52665b]">
+                      <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#64748B]">
                         <th className="px-4 py-3.5">Student ID</th>
                         <th className="px-4 py-3.5">Student Name</th>
                         <th className="px-4 py-3.5">Status</th>
@@ -790,13 +790,13 @@ export function ReportsManager({
                         <th className="px-4 py-3.5">Attendance %</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#f1f5f3] text-sm">
+                    <tbody className="divide-y divide-[#F1F5F9] text-sm">
                       {monthlyRows.map((row) => (
-                        <tr key={row.student.id} className="hover:bg-[#f8faf9]/70">
-                          <td className="px-4 py-3 font-mono text-xs font-semibold text-[#14532d]">
+                        <tr key={row.student.id} className="hover:bg-[#F8FAFC]/70">
+                          <td className="px-4 py-3 font-mono text-xs font-semibold text-[#0A244D]">
                             {row.student.student_code}
                           </td>
-                          <td className="px-4 py-3 font-semibold text-[#0f1f17]">
+                          <td className="px-4 py-3 font-semibold text-[#0F172A]">
                             {row.student.full_name}
                           </td>
                           <td className="px-4 py-3">
@@ -805,13 +805,13 @@ export function ReportsManager({
                               variant={row.student.status === 'Active' ? 'green' : 'gray'}
                             />
                           </td>
-                          <td className="px-4 py-3 font-semibold text-[#14532d]">
+                          <td className="px-4 py-3 font-semibold text-[#0A244D]">
                             {row.present}
                           </td>
                           <td className="px-4 py-3 font-semibold text-red-700">
                             {row.absent}
                           </td>
-                          <td className="px-4 py-3 text-[#374a40]">{row.total}</td>
+                          <td className="px-4 py-3 text-[#334155]">{row.total}</td>
                           <td className="px-4 py-3">
                             <StatusBadge
                               label={`${row.pct}%`}
@@ -838,11 +838,11 @@ export function ReportsManager({
       {/* INDIVIDUAL STUDENT HISTORY */}
       {activeTab === 'student' ? (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[#e2e8e4] bg-white p-3.5 sm:p-4 space-y-3">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 sm:p-4 space-y-3">
             <div>
               <label
                 htmlFor="student-select"
-                className="block text-xs font-medium text-[#52665b] mb-1"
+                className="block text-xs font-medium text-[#64748B] mb-1"
               >
                 Select Student
               </label>
@@ -850,7 +850,7 @@ export function ReportsManager({
                 id="student-select"
                 value={selectedStudentId}
                 onChange={(e) => setSelectedStudentId(e.target.value)}
-                className="w-full min-h-[46px] rounded-xl border border-[#e2e8e4] bg-[#f8faf9] px-3.5 text-sm font-medium text-[#0f1f17] focus:border-[#14532d] focus:bg-white focus:outline-none"
+                className="w-full min-h-[46px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-sm font-medium text-[#0F172A] focus:border-[#0A244D] focus:bg-white focus:outline-none"
               >
                 {students.length === 0 ? (
                   <option value="">No students available</option>
@@ -875,7 +875,7 @@ export function ReportsManager({
           </div>
 
           {loadingStudent ? (
-            <div className="h-48 rounded-2xl border border-[#e2e8e4] bg-white animate-pulse" />
+            <div className="h-48 rounded-2xl border border-[#E2E8F0] bg-white animate-pulse" />
           ) : !selectedStudent || studentHistory.length === 0 ? (
             <EmptyReport
               title="No attendance history yet"
@@ -891,13 +891,13 @@ export function ReportsManager({
                 {studentHistory.map((row) => (
                   <div
                     key={row.id}
-                    className="rounded-2xl border border-[#e2e8e4] bg-white p-3.5 flex items-center justify-between gap-3"
+                    className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#0f1f17]">
+                      <p className="text-sm font-bold text-[#0F172A]">
                         {formatDisplayDate(row.attendance_date)}
                       </p>
-                      <p className="text-xs text-[#52665b] truncate">
+                      <p className="text-xs text-[#64748B] truncate">
                         Marked by {row.marked_by_name} • {formatDateTime(row.updated_at)}
                       </p>
                     </div>
@@ -909,21 +909,21 @@ export function ReportsManager({
                 ))}
               </div>
 
-              <div className="hidden md:block rounded-2xl border border-[#e2e8e4] bg-white overflow-hidden">
+              <div className="hidden md:block rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#e2e8e4] bg-[#f8faf9] text-xs font-semibold uppercase tracking-wide text-[#52665b]">
+                      <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#64748B]">
                         <th className="px-4 py-3.5">Date</th>
                         <th className="px-4 py-3.5">Status</th>
                         <th className="px-4 py-3.5">Marked By</th>
                         <th className="px-4 py-3.5">Last Updated</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#f1f5f3] text-sm">
+                    <tbody className="divide-y divide-[#F1F5F9] text-sm">
                       {studentHistory.map((row) => (
-                        <tr key={row.id} className="hover:bg-[#f8faf9]/70">
-                          <td className="px-4 py-3 font-semibold text-[#0f1f17]">
+                        <tr key={row.id} className="hover:bg-[#F8FAFC]/70">
+                          <td className="px-4 py-3 font-semibold text-[#0F172A]">
                             {formatDisplayDate(row.attendance_date)}
                           </td>
                           <td className="px-4 py-3">
@@ -932,10 +932,10 @@ export function ReportsManager({
                               variant={row.status === 'Present' ? 'green' : 'red'}
                             />
                           </td>
-                          <td className="px-4 py-3 text-[#374a40]">
+                          <td className="px-4 py-3 text-[#334155]">
                             {row.marked_by_name}
                           </td>
-                          <td className="px-4 py-3 text-[#52665b]">
+                          <td className="px-4 py-3 text-[#64748B]">
                             {formatDateTime(row.updated_at)}
                           </td>
                         </tr>
@@ -963,10 +963,10 @@ function MetricBox({
 }) {
   const styles =
     tone === 'green'
-      ? 'bg-[#f0fdf4] border-[#dcfce7] text-[#14532d]'
+      ? 'bg-[#F0F7FF] border-[#E0F2FE] text-[#0A244D]'
       : tone === 'red'
       ? 'bg-red-50 border-red-200 text-red-700'
-      : 'bg-[#f8faf9] border-[#e2e8e4] text-[#0f1f17]';
+      : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#0F172A]';
 
   return (
     <div className={`rounded-xl border px-2 py-2 text-center ${styles}`}>
@@ -984,9 +984,9 @@ function EmptyReport({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[#e2e8e4] bg-white p-8 text-center">
-      <p className="text-base font-semibold text-[#0f1f17]">{title}</p>
-      <p className="mt-1 text-sm text-[#52665b]">{description}</p>
+    <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-white p-8 text-center">
+      <p className="text-base font-semibold text-[#0F172A]">{title}</p>
+      <p className="mt-1 text-sm text-[#64748B]">{description}</p>
     </div>
   );
 }

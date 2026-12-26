@@ -30,10 +30,10 @@ export function DashboardView({ role, userName, metrics }: DashboardViewProps) {
       {/* Header & Quick Actions */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#0f1f17] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
             {isAdmin ? 'Admin Dashboard' : 'Staff Dashboard'}
           </h1>
-          <p className="mt-0.5 text-sm text-[#52665b]">
+          <p className="mt-0.5 text-sm text-[#64748B]">
             Welcome, {userName} • Today ({formatDisplayDate(metrics.todayDate)})
           </p>
         </div>
@@ -41,14 +41,14 @@ export function DashboardView({ role, userName, metrics }: DashboardViewProps) {
         <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center">
           <Link
             href={`${basePath}/attendance`}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#14532d] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#166534]"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#0A244D] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#12366D]"
           >
             <CheckSquare className="h-4.5 w-4.5 shrink-0" />
             <span>{isAdmin ? 'Quick Mark Attendance' : 'Mark Attendance'}</span>
           </Link>
           <Link
             href={`${basePath}/students?add=1`}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#14532d]/25 bg-[#f0fdf4] px-4 py-2.5 text-sm font-semibold text-[#14532d] hover:bg-[#dcfce7]"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#0A244D]/25 bg-[#F0F7FF] px-4 py-2.5 text-sm font-semibold text-[#0A244D] hover:bg-[#E0F2FE]"
           >
             <UserPlus className="h-4.5 w-4.5 shrink-0" />
             <span>{isAdmin ? 'Quick Add Student' : 'Add Student'}</span>
@@ -115,20 +115,20 @@ export function DashboardView({ role, userName, metrics }: DashboardViewProps) {
       <div className={`grid gap-5 ${isAdmin ? 'lg:grid-cols-12' : 'grid-cols-1'}`}>
         {/* Recent Attendance Activity */}
         <section
-          className={`rounded-2xl border border-[#e2e8e4] bg-white p-4 sm:p-5 ${
+          className={`rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 ${
             isAdmin ? 'lg:col-span-7' : ''
           }`}
         >
           <div className="flex items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2">
-              <Clock className="h-4.5 w-4.5 text-[#14532d]" />
-              <h2 className="text-base font-semibold text-[#0f1f17]">
+              <Clock className="h-4.5 w-4.5 text-[#0A244D]" />
+              <h2 className="text-base font-semibold text-[#0F172A]">
                 Recent Attendance Activity
               </h2>
             </div>
             <Link
               href={`${basePath}/reports`}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#14532d] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A244D] hover:underline"
             >
               <span>View Reports</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -136,29 +136,29 @@ export function DashboardView({ role, userName, metrics }: DashboardViewProps) {
           </div>
 
           {metrics.recentAttendance.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#e2e8e4] bg-[#f8faf9] p-6 text-center">
-              <p className="text-sm font-medium text-[#0f1f17]">
+            <div className="rounded-xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
+              <p className="text-sm font-medium text-[#0F172A]">
                 No attendance records yet
               </p>
-              <p className="mt-1 text-xs text-[#52665b]">
+              <p className="mt-1 text-xs text-[#64748B]">
                 Mark today&apos;s attendance to see live updates here.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-[#f1f5f3]">
+            <div className="divide-y divide-[#F1F5F9]">
               {metrics.recentAttendance.map((item) => (
                 <div
                   key={item.id}
                   className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#0f1f17] truncate">
+                    <p className="text-sm font-semibold text-[#0F172A] truncate">
                       {item.student?.full_name ?? 'Student'}{' '}
-                      <span className="font-mono text-xs font-normal text-[#52665b]">
+                      <span className="font-mono text-xs font-normal text-[#64748B]">
                         ({item.student?.student_code ?? '—'})
                       </span>
                     </p>
-                    <p className="mt-0.5 text-xs text-[#52665b] truncate">
+                    <p className="mt-0.5 text-xs text-[#64748B] truncate">
                       {formatDisplayDate(item.attendance_date)}
                       {isAdmin && item.marker
                         ? ` • Marked by ${item.marker.full_name}`
@@ -179,17 +179,17 @@ export function DashboardView({ role, userName, metrics }: DashboardViewProps) {
 
         {/* Recently Added Students (Admin Dashboard) */}
         {isAdmin ? (
-          <section className="rounded-2xl border border-[#e2e8e4] bg-white p-4 sm:p-5 lg:col-span-5">
+          <section className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 lg:col-span-5">
             <div className="flex items-center justify-between gap-2 mb-4">
               <div className="flex items-center gap-2">
-                <Users className="h-4.5 w-4.5 text-[#14532d]" />
-                <h2 className="text-base font-semibold text-[#0f1f17]">
+                <Users className="h-4.5 w-4.5 text-[#0A244D]" />
+                <h2 className="text-base font-semibold text-[#0F172A]">
                   Recently Added Students
                 </h2>
               </div>
               <Link
                 href="/admin/students"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#14532d] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A244D] hover:underline"
               >
                 <span>All Students</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -197,26 +197,26 @@ export function DashboardView({ role, userName, metrics }: DashboardViewProps) {
             </div>
 
             {metrics.recentStudents.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#e2e8e4] bg-[#f8faf9] p-6 text-center">
-                <p className="text-sm font-medium text-[#0f1f17]">
+              <div className="rounded-xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
+                <p className="text-sm font-medium text-[#0F172A]">
                   No students added yet
                 </p>
-                <p className="mt-1 text-xs text-[#52665b]">
+                <p className="mt-1 text-xs text-[#64748B]">
                   Add your first student to start tracking attendance.
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-[#f1f5f3]">
+              <div className="divide-y divide-[#F1F5F9]">
                 {metrics.recentStudents.map((student) => (
                   <div
                     key={student.id}
                     className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#0f1f17] truncate">
+                      <p className="text-sm font-semibold text-[#0F172A] truncate">
                         {student.full_name}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#52665b] truncate">
+                      <p className="mt-0.5 text-xs text-[#64748B] truncate">
                         <span className="font-mono">{student.student_code}</span> • Joined{' '}
                         {formatDisplayDate(student.joining_date)}
                       </p>
@@ -253,17 +253,17 @@ function StatCard({
 }) {
   const iconTone =
     tone === 'green'
-      ? 'bg-[#dcfce7] text-[#14532d]'
+      ? 'bg-[#E0F2FE] text-[#0A244D]'
       : tone === 'red'
       ? 'bg-red-50 text-red-700'
-      : 'bg-[#f1f5f3] text-[#374a40]';
+      : 'bg-[#F1F5F9] text-[#334155]';
 
   return (
     <div
-      className={`rounded-2xl border border-[#e2e8e4] bg-white p-4 flex flex-col justify-between gap-2 ${className}`}
+      className={`rounded-2xl border border-[#E2E8F0] bg-white p-4 flex flex-col justify-between gap-2 ${className}`}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-[#52665b] truncate">{title}</span>
+        <span className="text-xs font-medium text-[#64748B] truncate">{title}</span>
         <span
           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${iconTone}`}
         >
@@ -271,8 +271,8 @@ function StatCard({
         </span>
       </div>
       <div>
-        <p className="text-2xl font-bold text-[#0f1f17] tracking-tight">{value}</p>
-        <p className="mt-0.5 text-xs text-[#52665b] truncate">{subtitle}</p>
+        <p className="text-2xl font-bold text-[#0F172A] tracking-tight">{value}</p>
+        <p className="mt-0.5 text-xs text-[#64748B] truncate">{subtitle}</p>
       </div>
     </div>
   );
