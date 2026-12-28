@@ -7,10 +7,10 @@ import { PageSkeleton } from '@/components/ui/LoadingCards';
 import type { Profile } from '@/types/database';
 
 async function AdminStaffContent() {
-  await requireRole('admin');
   const supabase = await createClient();
 
-  const [profilesRes, attendanceRes] = await Promise.all([
+  const [, profilesRes, attendanceRes] = await Promise.all([
+    requireRole('admin'),
     supabase
       .from('profiles')
       .select('*')

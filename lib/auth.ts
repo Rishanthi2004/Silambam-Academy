@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { getPublicSupabaseEnv } from '@/lib/supabase/env';
@@ -19,28 +20,27 @@ const DEFAULT_SETTINGS: AcademySettings = {
   updated_at: new Date().toISOString(),
 };
 
-export async function getCurrentProfile(): Promise<Profile | null> {
+export const getCurrentProfile = cache(async (): Promise<Profile | null> => {
   if (!getPublicSupabaseEnv().isConfigured) {
     return null;
   }
 
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { data: claimsData, error } = await supabase.auth.getClaims();
+  const userId = claimsData?.claims?.sub;
 
-  if (!user) return null;
+  if (error || !userId) return null;
 
   const { data: profile } = await supabase
     .from('profiles')
     .select('*')
-    .eq('id', user.id)
+    .eq('id', userId)
     .single<Profile>();
 
   return profile ?? null;
-}
+});
 
-export async function getAcademySettings(): Promise<AcademySettings> {
+export const getAcademySettings = cache(async (): Promise<AcademySettings> => {
   if (!getPublicSupabaseEnv().isConfigured) {
     return DEFAULT_SETTINGS;
   }
@@ -53,27 +53,31 @@ export async function getAcademySettings(): Promise<AcademySettings> {
     .single<AcademySettings>();
 
   return data ?? DEFAULT_SETTINGS;
-}
+});
 
-export async function requireRole(expectedRole: UserRole): Promise<AuthContext> {
-  if (!getPublicSupabaseEnv().isConfigured) {
-    redirect('/login?error=config');
+export const requireRole = cache(
+  async (expectedRole: UserRole): Promise<AuthContext> => {
+    if (!getPublicSupabaseEnv().isConfigured) {
+      redirect('/login?error=config');
+    }
+
+    const [profile, settings] = await Promise.all([
+      getCurrentProfile(),
+      getAcademySettings(),
+    ]);
+
+    if (!profile) {
+      redirect('/login');
+    }
+
+    if (!profile.is_active) {
+      redirect('/deactivated');
+    }
+
+    if (profile.role !== expectedRole) {
+      redirect(profile.role === 'admin' ? '/admin' : '/staff');
+    }
+
+    return { profile, settings };
   }
-
-  const profile = await getCurrentProfile();
-
-  if (!profile) {
-    redirect('/login');
-  }
-
-  if (!profile.is_active) {
-    redirect('/deactivated');
-  }
-
-  if (profile.role !== expectedRole) {
-    redirect(profile.role === 'admin' ? '/admin' : '/staff');
-  }
-
-  const settings = await getAcademySettings();
-  return { profile, settings };
-}
+);

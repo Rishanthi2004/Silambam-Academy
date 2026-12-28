@@ -6,15 +6,17 @@ import { DailyAttendanceManager } from '@/components/DailyAttendanceManager';
 import { PageSkeleton } from '@/components/ui/LoadingCards';
 import type { AttendanceStatus, Student } from '@/types/database';
 
+type ActiveStudentItem = Pick<Student, 'id' | 'student_code' | 'full_name' | 'status'>;
+
 async function StaffAttendanceLoader() {
-  const { profile } = await requireRole('staff');
   const supabase = await createClient();
   const today = getTodayDateString();
 
-  const [studentsRes, attendanceRes] = await Promise.all([
+  const [{ profile }, studentsRes, attendanceRes] = await Promise.all([
+    requireRole('staff'),
     supabase
       .from('students')
-      .select('*')
+      .select('id, student_code, full_name, status')
       .eq('status', 'Active')
       .order('full_name', { ascending: true }),
     supabase
@@ -41,7 +43,7 @@ async function StaffAttendanceLoader() {
 
   return (
     <DailyAttendanceManager
-      activeStudents={(studentsRes.data ?? []) as Student[]}
+      activeStudents={(studentsRes.data ?? []) as ActiveStudentItem[]}
       initialDate={today}
       initialRecords={initialRecords}
       currentUserId={profile.id}

@@ -44,8 +44,10 @@ interface StudentHistoryRow {
   updated_at: string;
 }
 
+type ReportStudentItem = Pick<Student, 'id' | 'student_code' | 'full_name' | 'status'>;
+
 interface ReportsManagerProps {
-  students: Student[];
+  students: ReportStudentItem[];
   initialDate: string;
   initialDailyRows: DailyReportRow[];
 }

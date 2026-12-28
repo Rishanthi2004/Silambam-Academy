@@ -15,6 +15,7 @@ import {
   MapPin,
   Users,
   FileBarChart2,
+  Trash2,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { getTodayDateString, formatDisplayDate } from '@/lib/date';
@@ -64,6 +65,8 @@ export function StudentsManager({
   const [viewingStudent, setViewingStudent] = useState<Student | null>(null);
   const [confirmTarget, setConfirmTarget] = useState<Student | null>(null);
   const [togglingStatus, setTogglingStatus] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<Student | null>(null);
+  const [deletingStudent, setDeletingStudent] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -232,6 +235,38 @@ export function StudentsManager({
     }
   }
 
+  async function handleConfirmDeleteStudent() {
+    if (!deleteTarget) return;
+    setDeletingStudent(true);
+
+    try {
+      const res = await fetch(`/api/students/${deleteTarget.id}`, {
+        method: 'DELETE',
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(json.error || 'Failed to delete student.');
+      }
+
+      setStudents((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      if (viewingStudent?.id === deleteTarget.id) {
+        setViewingStudent(null);
+      }
+      setToast(
+        `Deleted ${deleteTarget.full_name} (${deleteTarget.student_code}).`
+      );
+      setDeleteTarget(null);
+      router.refresh();
+    } catch (err) {
+      setToast(
+        err instanceof Error ? err.message : 'Unable to delete student.'
+      );
+      setDeleteTarget(null);
+    } finally {
+      setDeletingStudent(false);
+    }
+  }
+
   return (
     <div className="space-y-5">
       {/* Page Header */}
@@ -368,7 +403,7 @@ export function StudentsManager({
                   <span>Joined {formatDisplayDate(student.joining_date)}</span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 pt-1">
+                <div className="grid grid-cols-2 gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setViewingStudent(student)}
@@ -406,6 +441,14 @@ export function StudentsManager({
                       </>
                     )}
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setDeleteTarget(student)}
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-2 text-xs font-semibold text-red-700 hover:bg-red-100"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    <span>Delete</span>
+                  </button>
                 </div>
               </article>
             ))}
@@ -417,69 +460,76 @@ export function StudentsManager({
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#64748B]">
-                    <th className="px-4 py-3.5">Student ID</th>
-                    <th className="px-4 py-3.5">Student Name</th>
-                    <th className="px-4 py-3.5">Parent / Guardian</th>
-                    <th className="px-4 py-3.5">Contact</th>
-                    <th className="px-4 py-3.5">Age / Gender</th>
-                    <th className="px-4 py-3.5">Joining Date</th>
-                    <th className="px-4 py-3.5">Status</th>
-                    <th className="px-4 py-3.5 text-right">Actions</th>
+                    <th className="px-3 py-3">Student ID</th>
+                    <th className="px-3 py-3">Student Name</th>
+                    <th className="px-3 py-3">Parent / Guardian</th>
+                    <th className="px-3 py-3">Contact</th>
+                    <th className="px-3 py-3 hidden xl:table-cell">Age / Gender</th>
+                    <th className="px-3 py-3 hidden xl:table-cell">Joining Date</th>
+                    <th className="px-3 py-3">Status</th>
+                    <th className="px-3 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F1F5F9] text-sm">
                   {filteredStudents.map((student) => (
                     <tr key={student.id} className="hover:bg-[#F8FAFC]/70">
-                      <td className="px-4 py-3.5 font-mono text-xs font-semibold text-[#0A244D] whitespace-nowrap">
+                      <td className="px-3 py-3 font-mono text-xs font-semibold text-[#0A244D] whitespace-nowrap">
                         {student.student_code}
                       </td>
-                      <td className="px-4 py-3.5 font-semibold text-[#0F172A]">
+                      <td className="px-3 py-3 font-semibold text-[#0F172A]">
                         {student.full_name}
                       </td>
-                      <td className="px-4 py-3.5 text-[#334155]">
+                      <td className="px-3 py-3 text-[#334155]">
                         {student.parent_name}
                       </td>
-                      <td className="px-4 py-3.5 text-[#334155] whitespace-nowrap">
+                      <td className="px-3 py-3 text-[#334155] whitespace-nowrap">
                         {student.contact_number}
                       </td>
-                      <td className="px-4 py-3.5 text-[#334155] whitespace-nowrap">
+                      <td className="px-3 py-3 text-[#334155] whitespace-nowrap hidden xl:table-cell">
                         {student.age} yrs • {student.gender}
                       </td>
-                      <td className="px-4 py-3.5 text-[#64748B] whitespace-nowrap">
+                      <td className="px-3 py-3 text-[#64748B] whitespace-nowrap hidden xl:table-cell">
                         {formatDisplayDate(student.joining_date)}
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td className="px-3 py-3">
                         <StatusBadge
                           label={student.status}
                           variant={student.status === 'Active' ? 'green' : 'gray'}
                         />
                       </td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-1.5">
+                      <td className="px-3 py-3 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1">
                           <button
                             type="button"
                             onClick={() => setViewingStudent(student)}
-                            className="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9]"
+                            className="rounded-lg border border-[#E2E8F0] px-2 py-1 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9]"
                           >
                             Details
                           </button>
                           <button
                             type="button"
                             onClick={() => openEditModal(student)}
-                            className="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9]"
+                            className="rounded-lg border border-[#E2E8F0] px-2 py-1 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9]"
                           >
                             Edit
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmTarget(student)}
-                            className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
+                            className={`rounded-lg border px-2 py-1 text-xs font-medium ${
                               student.status === 'Active'
                                 ? 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
                                 : 'border-[#BAE6FD] bg-[#F0F7FF] text-[#0A244D] hover:bg-[#E0F2FE]'
                             }`}
                           >
                             {student.status === 'Active' ? 'Deactivate' : 'Activate'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget(student)}
+                            className="rounded-lg border border-red-200 bg-red-50 px-2 py-1 text-xs font-medium text-red-700 hover:bg-red-100"
+                          >
+                            Delete
                           </button>
                         </div>
                       </td>
@@ -591,18 +641,20 @@ export function StudentsManager({
               />
             </Field>
 
-            <Field label="Student Status" error={formErrors.status} required>
-              <select
-                value={form.status}
-                onChange={(e) =>
-                  setForm({ ...form, status: e.target.value as StudentStatus })
-                }
-                className={inputClass(Boolean(formErrors.status))}
-              >
-                <option value="Active">Active</option>
-                <option value="Inactive">Inactive</option>
-              </select>
-            </Field>
+            {editingStudent ? (
+              <Field label="Student Status" error={formErrors.status} required>
+                <select
+                  value={form.status}
+                  onChange={(e) =>
+                    setForm({ ...form, status: e.target.value as StudentStatus })
+                  }
+                  className={inputClass(Boolean(formErrors.status))}
+                >
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </Field>
+            ) : null}
           </div>
 
           <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
@@ -723,6 +775,21 @@ export function StudentsManager({
             ? 'Deactivate Student'
             : 'Activate Student'
         }
+      />
+      {/* Delete Student Confirmation */}
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={handleConfirmDeleteStudent}
+        loading={deletingStudent}
+        tone="danger"
+        title="Delete Student Permanently?"
+        description={
+          deleteTarget
+            ? `This will permanently delete ${deleteTarget.full_name} (${deleteTarget.student_code}) and all of their attendance history. If you want to keep attendance records, choose Deactivate instead.`
+            : ''
+        }
+        confirmLabel="Delete Student"
       />
     </div>
   );

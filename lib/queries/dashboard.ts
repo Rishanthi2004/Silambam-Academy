@@ -2,6 +2,11 @@ import { createClient } from '@/lib/supabase/server';
 import { getTodayDateString } from '@/lib/date';
 import type { AttendanceWithDetails, Student } from '@/types/database';
 
+export type RecentStudentItem = Pick<
+  Student,
+  'id' | 'student_code' | 'full_name' | 'joining_date' | 'status'
+>;
+
 export interface DashboardMetrics {
   todayDate: string;
   totalStudents: number;
@@ -11,7 +16,7 @@ export interface DashboardMetrics {
   todayMarked: number;
   attendancePercentage: number;
   recentAttendance: AttendanceWithDetails[];
-  recentStudents: Student[];
+  recentStudents: RecentStudentItem[];
 }
 
 export async function fetchDashboardMetrics(): Promise<DashboardMetrics> {
@@ -43,7 +48,7 @@ export async function fetchDashboardMetrics(): Promise<DashboardMetrics> {
       .limit(8),
     supabase
       .from('students')
-      .select('*')
+      .select('id, student_code, full_name, joining_date, status')
       .order('created_at', { ascending: false })
       .limit(6),
   ]);
@@ -67,6 +72,6 @@ export async function fetchDashboardMetrics(): Promise<DashboardMetrics> {
     todayMarked,
     attendancePercentage,
     recentAttendance: (recentAttendanceRes.data ?? []) as unknown as AttendanceWithDetails[],
-    recentStudents: (recentStudentsRes.data ?? []) as Student[],
+    recentStudents: (recentStudentsRes.data ?? []) as RecentStudentItem[],
   };
 }

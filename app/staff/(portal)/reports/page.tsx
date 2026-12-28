@@ -6,15 +6,17 @@ import { ReportsManager } from '@/components/ReportsManager';
 import { PageSkeleton } from '@/components/ui/LoadingCards';
 import type { AttendanceStatus, Student } from '@/types/database';
 
+type ReportStudentItem = Pick<Student, 'id' | 'student_code' | 'full_name' | 'status'>;
+
 async function StaffReportsContent() {
-  await requireRole('staff');
   const supabase = await createClient();
   const today = getTodayDateString();
 
-  const [studentsRes, dailyRes] = await Promise.all([
+  const [, studentsRes, dailyRes] = await Promise.all([
+    requireRole('staff'),
     supabase
       .from('students')
-      .select('*')
+      .select('id, student_code, full_name, status')
       .order('full_name', { ascending: true }),
     supabase
       .from('attendance')
@@ -46,7 +48,7 @@ async function StaffReportsContent() {
 
   return (
     <ReportsManager
-      students={(studentsRes.data ?? []) as Student[]}
+      students={(studentsRes.data ?? []) as ReportStudentItem[]}
       initialDate={today}
       initialDailyRows={initialDailyRows}
     />

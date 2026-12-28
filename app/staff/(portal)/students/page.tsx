@@ -6,17 +6,19 @@ import { PageSkeleton } from '@/components/ui/LoadingCards';
 import type { Student } from '@/types/database';
 
 async function StaffStudentsContent() {
-  const { profile } = await requireRole('staff');
   const supabase = await createClient();
 
-  const { data } = await supabase
-    .from('students')
-    .select('*')
-    .order('created_at', { ascending: false });
+  const [{ profile }, studentsRes] = await Promise.all([
+    requireRole('staff'),
+    supabase
+      .from('students')
+      .select('*')
+      .order('created_at', { ascending: false }),
+  ]);
 
   return (
     <StudentsManager
-      initialStudents={(data ?? []) as Student[]}
+      initialStudents={(studentsRes.data ?? []) as Student[]}
       currentUserId={profile.id}
       role="staff"
     />

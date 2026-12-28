@@ -186,7 +186,7 @@ export function AppShell({ profile, settings, children }: AppShellProps) {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 lg:pl-64 pb-20 lg:pb-8">
+      <main className="flex-1 min-w-0 w-full lg:pl-64 pb-20 lg:pb-8">
         <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-6 sm:py-6">
           {children}
         </div>

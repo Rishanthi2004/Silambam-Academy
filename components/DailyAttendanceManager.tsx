@@ -26,8 +26,10 @@ interface AttendanceRowInfo {
   updatedAt: string;
 }
 
+type ActiveStudentItem = Pick<Student, 'id' | 'student_code' | 'full_name' | 'status'>;
+
 interface DailyAttendanceManagerProps {
-  activeStudents: Student[];
+  activeStudents: ActiveStudentItem[];
   initialDate: string;
   initialRecords: Record<string, AttendanceRowInfo>;
   currentUserId: string;

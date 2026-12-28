@@ -34,9 +34,8 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const userId = claimsData?.claims?.sub ?? null;
 
   const pathname = request.nextUrl.pathname;
   const isAuthPage =
@@ -48,43 +47,29 @@ export async function proxy(request: NextRequest) {
   const isProtectedStaff =
     pathname.startsWith('/staff') && pathname !== '/staff/login';
 
-  if (!user && (isProtectedAdmin || isProtectedStaff)) {
+  if (!userId && (isProtectedAdmin || isProtectedStaff)) {
     const loginUrl = new URL('/login', request.url);
     loginUrl.searchParams.set('next', pathname);
     return NextResponse.redirect(loginUrl);
   }
 
-  if (user && (isProtectedAdmin || isProtectedStaff || isAuthPage)) {
+  // Only look up profile role in proxy on login pages; portal layouts/pages
+  // enforce role & is_active via cached requireRole() without extra DB round-trips.
+  if (userId && isAuthPage) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('role, is_active')
-      .eq('id', user.id)
+      .eq('id', userId)
       .single<{ role: 'admin' | 'staff'; is_active: boolean }>();
 
-    if (!profile) {
-      if (isProtectedAdmin || isProtectedStaff) {
-        return NextResponse.redirect(new URL('/login', request.url));
-      }
-      return response;
+    if (profile && !profile.is_active) {
+      return NextResponse.redirect(new URL('/deactivated', request.url));
     }
 
-    if (!profile.is_active) {
-      if (pathname !== '/deactivated') {
-        return NextResponse.redirect(new URL('/deactivated', request.url));
-      }
-      return response;
-    }
-
-    if (isAuthPage) {
+    if (profile) {
       return NextResponse.redirect(
         new URL(profile.role === 'admin' ? '/admin' : '/staff', request.url)
       );
-    }
-    if (isProtectedAdmin && profile.role !== 'admin') {
-      return NextResponse.redirect(new URL('/staff', request.url));
-    }
-    if (isProtectedStaff && profile.role === 'admin') {
-      return NextResponse.redirect(new URL('/admin', request.url));
     }
   }
 
@@ -93,6 +78,13 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    {
+      source:
+        '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+      missing: [
+        { type: 'header', key: 'next-router-prefetch' },
+        { type: 'header', key: 'purpose', value: 'prefetch' },
+      ],
+    },
   ],
 };
