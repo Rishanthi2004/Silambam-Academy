@@ -4,8 +4,8 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
   Calendar,
-  Download,
   FileSpreadsheet,
+  FileText,
   Search,
   User,
   BarChart3,
@@ -18,7 +18,6 @@ import {
   getMonthDateRange,
   getTodayDateString,
 } from '@/lib/date';
-import { downloadCsv } from '@/lib/export';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import type { AttendanceStatus, Student } from '@/types/database';
 
@@ -108,7 +107,7 @@ export function ReportsManager({
   const [loadingStudent, setLoadingStudent] = useState(false);
 
   const [error, setError] = useState<string | null>(null);
-  const [exportingExcel, setExportingExcel] = useState(false);
+  const [exportingFormat, setExportingFormat] = useState<'xlsx' | 'docx' | null>(null);
 
   const fetchDailyReport = useCallback(async (dateStr: string) => {
     setLoadingDaily(true);
@@ -338,72 +337,11 @@ export function ReportsManager({
     return { present, absent, total, pct };
   }, [studentHistory]);
 
-  function handleExportCsv() {
-    if (activeTab === 'daily') {
-      downloadCsv(
-        `silambam-daily-attendance-${dailyDate}.csv`,
-        [
-          'Student ID',
-          'Student Name',
-          'Contact Number',
-          'Date',
-          'Status',
-          'Marked By',
-          'Last Updated',
-        ],
-        filteredDailyRows.map((r) => [
-          r.student_code,
-          r.student_name,
-          r.contact_number,
-          r.attendance_date,
-          r.status,
-          r.marked_by_name,
-          formatDateTime(r.updated_at),
-        ])
-      );
-    } else if (activeTab === 'monthly') {
-      downloadCsv(
-        `silambam-monthly-report-${selectedYear}-${String(selectedMonth).padStart(2, '0')}.csv`,
-        [
-          'Student ID',
-          'Student Name',
-          'Student Status',
-          'Present Days',
-          'Absent Days',
-          'Total Marked',
-          'Attendance %',
-        ],
-        monthlyRows.map((r) => [
-          r.student.student_code,
-          r.student.full_name,
-          r.student.status,
-          r.present,
-          r.absent,
-          r.total,
-          `${r.pct}%`,
-        ])
-      );
-    } else if (selectedStudent) {
-      downloadCsv(
-        `silambam-student-${selectedStudent.student_code}-history.csv`,
-        ['Student ID', 'Student Name', 'Date', 'Status', 'Marked By', 'Last Updated'],
-        studentHistory.map((r) => [
-          selectedStudent.student_code,
-          selectedStudent.full_name,
-          r.attendance_date,
-          r.status,
-          r.marked_by_name,
-          formatDateTime(r.updated_at),
-        ])
-      );
-    }
-  }
-
-  async function handleExportExcel() {
-    setExportingExcel(true);
+  async function handleExportFile(format: 'xlsx' | 'docx') {
+    setExportingFormat(format);
     setError(null);
     try {
-      const params = new URLSearchParams({ type: activeTab });
+      const params = new URLSearchParams({ type: activeTab, format });
       if (activeTab === 'daily') {
         params.set('date', dailyDate);
       } else if (activeTab === 'monthly') {
@@ -417,13 +355,13 @@ export function ReportsManager({
       const res = await fetch(`/api/reports/export?${params.toString()}`);
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || 'Failed to export Excel report.');
+        throw new Error(body.error || 'Failed to export report.');
       }
 
       const blob = await res.blob();
       const disposition = res.headers.get('Content-Disposition') ?? '';
       const match = disposition.match(/filename="([^"]+)"/);
-      const filename = match?.[1] ?? `silambam-${activeTab}-report.xlsx`;
+      const filename = match?.[1] ?? `silambam-${activeTab}-report.${format}`;
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -435,10 +373,10 @@ export function ReportsManager({
       URL.revokeObjectURL(url);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Unable to export Excel file.'
+        err instanceof Error ? err.message : 'Unable to export file.'
       );
     } finally {
-      setExportingExcel(false);
+      setExportingFormat(null);
     }
   }
 
@@ -466,20 +404,21 @@ export function ReportsManager({
         <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
           <button
             type="button"
-            onClick={handleExportCsv}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
-          >
-            <Download className="h-4 w-4 text-[#0A244D]" />
-            <span>CSV</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleExportExcel}
-            disabled={exportingExcel}
+            onClick={() => handleExportFile('xlsx')}
+            disabled={exportingFormat !== null}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0A244D] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#12366D] disabled:opacity-60"
           >
             <FileSpreadsheet className="h-4 w-4" />
-            <span>{exportingExcel ? 'Exporting...' : 'Excel (.xlsx)'}</span>
+            <span>{exportingFormat === 'xlsx' ? 'Exporting...' : 'Excel (.xlsx)'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleExportFile('docx')}
+            disabled={exportingFormat !== null}
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#0A244D]/25 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0A244D] hover:bg-[#F0F7FF] disabled:opacity-60"
+          >
+            <FileText className="h-4 w-4" />
+            <span>{exportingFormat === 'docx' ? 'Exporting...' : 'Word Sheet (.docx)'}</span>
           </button>
         </div>
       </div>
